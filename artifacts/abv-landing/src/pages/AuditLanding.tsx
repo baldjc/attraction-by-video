@@ -147,8 +147,9 @@ export function AuditLanding() {
             min-height: 0 !important;
             padding: 16px 24px !important;
             display: flex !important;
-            align-items: center;
-            justify-content: center;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
           }
           /* Video wrapper: sized by height, width follows 16:9 */
           .audit-video-wrap {
