@@ -25,7 +25,7 @@ const baseInput: React.CSSProperties = {
 };
 
 const activeInput: React.CSSProperties = {
-  borderColor: 'var(--accent-azure)',
+  border: '1px solid var(--accent-azure)',
   boxShadow: '0 0 0 3px rgba(61,195,255,0.12)',
 };
 
@@ -127,20 +127,27 @@ export function AuditLanding() {
             min-height: 0 !important;
             overflow: hidden;
           }
+          /* Video band expands to fill all spare space */
           .audit-video-band {
-            padding: 0 24px !important;
+            flex: 1 !important;
+            min-height: 0 !important;
+            padding: 16px 24px !important;
             display: flex !important;
             align-items: center;
             justify-content: center;
           }
-          /* Constrain video width so its 16:9 height stays ≤ 28vh */
+          /* Video wrapper: sized by height, width follows 16:9 */
           .audit-video-wrap {
-            max-width: calc(28vh * 16 / 9) !important;
+            height: 100% !important;
+            width: auto !important;
+            aspect-ratio: 16 / 9 !important;
+            max-width: 100% !important;
+            margin: 0 auto;
           }
+          /* Content sits at natural height below the video */
           .audit-content {
-            flex: 1 !important;
-            min-height: 0 !important;
-            overflow: hidden !important;
+            flex: 0 0 auto !important;
+            overflow: visible !important;
             padding-top: clamp(10px, 1.5vh, 20px) !important;
             padding-bottom: clamp(10px, 1.5vh, 20px) !important;
           }
