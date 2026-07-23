@@ -185,7 +185,15 @@ export function AuditLanding() {
         </div>
 
         {/* Video — full width below logo */}
-        <div className="audit-video-band" style={{ background: '#0d0d0d', padding: '16px 24px' }}>
+        <div className="audit-video-band" style={{ background: '#0d0d0d', padding: '12px 24px 16px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '10px' }}>
+            <span style={{
+              fontSize: '10px', fontWeight: 700, textTransform: 'uppercase',
+              letterSpacing: '0.14em', color: 'var(--accent-azure)',
+            }}>
+              A free YouTube channel audit for real estate agents
+            </span>
+          </div>
           <div className="audit-video-wrap" style={{ maxWidth: '560px', margin: '0 auto', width: '100%' }}>
             <VideoPlayer slot="audit" unmuteLabel="Click to hear Jared" />
           </div>
@@ -200,15 +208,8 @@ export function AuditLanding() {
         }}>
           <div className="audit-grid" style={{ width: '100%', maxWidth: '1040px' }}>
 
-            {/* COPY — eyebrow + headline + subhead */}
+            {/* COPY — headline + subhead */}
             <div className="audit-copy">
-              <div style={{
-                fontSize: '10px', fontWeight: 700, textTransform: 'uppercase',
-                letterSpacing: '0.14em', color: 'var(--accent-azure)', marginBottom: '10px',
-              }}>
-                A free YouTube channel audit for real estate agents
-              </div>
-
               <h1 style={{
                 fontFamily: "'Cabinet Grotesk', sans-serif",
                 fontWeight: 900,
@@ -218,7 +219,10 @@ export function AuditLanding() {
                 color: 'var(--text-primary)',
                 marginBottom: '14px',
               }}>
-                Find out exactly what's stopping your YouTube channel from bringing you leads.
+                Find out exactly what's{' '}
+                <span style={{ color: 'var(--accent-crimson)' }}>stopping</span>
+                {' '}your YouTube channel from{' '}
+                <span style={{ color: 'var(--accent-azure)' }}>bringing you leads.</span>
               </h1>
 
               <p style={{
