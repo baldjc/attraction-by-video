@@ -181,20 +181,21 @@ export function AuditLanding() {
           borderBottom: '1px solid var(--border)',
           background: 'var(--bg-primary)',
           flexShrink: 0,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '20px',
         }}>
-          <img src="/images/abv-wordmark.png" alt="Attraction by Video" style={{ height: '34px', width: 'auto' }} />
+          <img src="/images/abv-wordmark.png" alt="Attraction by Video" style={{ height: '34px', width: 'auto', flexShrink: 0 }} />
+          <span style={{
+            fontSize: '13px', fontWeight: 800, textTransform: 'uppercase',
+            letterSpacing: '0.1em', color: '#1A1A1A',
+          }}>
+            A free YouTube channel audit for real estate agents
+          </span>
         </div>
 
         {/* Video — full width below logo */}
-        <div className="audit-video-band" style={{ background: '#0d0d0d', padding: '12px 24px 16px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '10px' }}>
-            <span style={{
-              fontSize: '10px', fontWeight: 700, textTransform: 'uppercase',
-              letterSpacing: '0.14em', color: 'var(--accent-azure)',
-            }}>
-              A free YouTube channel audit for real estate agents
-            </span>
-          </div>
+        <div className="audit-video-band" style={{ background: '#0d0d0d', padding: '16px 24px' }}>
           <div className="audit-video-wrap" style={{ maxWidth: '560px', margin: '0 auto', width: '100%' }}>
             <VideoPlayer slot="audit" unmuteLabel="Click to hear Jared" />
           </div>
@@ -228,7 +229,7 @@ export function AuditLanding() {
 
               <p style={{
                 fontSize: '14px', color: 'var(--text-secondary)',
-                lineHeight: 1.65, marginBottom: '12px',
+                lineHeight: 1.65, marginBottom: '4px',
               }}>
                 We score your channel against the 16 principles that turn views into real estate
                 clients, then send you a personalised report within 48 hours. No call required.
