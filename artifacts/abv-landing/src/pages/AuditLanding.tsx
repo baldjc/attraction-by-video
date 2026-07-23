@@ -203,7 +203,7 @@ export function AuditLanding() {
         {/* Main content */}
         <div className="audit-content" style={{
           display: 'flex',
-          alignItems: 'flex-start',
+          alignItems: 'center',
           justifyContent: 'center',
           padding: '32px 24px 40px',
         }}>
@@ -228,7 +228,7 @@ export function AuditLanding() {
 
               <p style={{
                 fontSize: '14px', color: 'var(--text-secondary)',
-                lineHeight: 1.65, marginBottom: '24px',
+                lineHeight: 1.65, marginBottom: '12px',
               }}>
                 We score your channel against the 16 principles that turn views into real estate
                 clients, then send you a personalised report within 48 hours. No call required.
