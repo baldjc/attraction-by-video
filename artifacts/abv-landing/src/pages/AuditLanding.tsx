@@ -181,12 +181,14 @@ export function AuditLanding() {
           borderBottom: '1px solid var(--border)',
           background: 'var(--bg-primary)',
           flexShrink: 0,
+          position: 'relative',
           display: 'flex',
           alignItems: 'center',
-          gap: '20px',
         }}>
-          <img src="/images/abv-wordmark.png" alt="Attraction by Video" style={{ height: '34px', width: 'auto', flexShrink: 0 }} />
+          <img src="/images/abv-wordmark.png" alt="Attraction by Video" style={{ height: '34px', width: 'auto', flexShrink: 0, position: 'relative', zIndex: 1 }} />
           <span style={{
+            position: 'absolute', left: 0, right: 0, textAlign: 'center',
+            fontFamily: "'Cabinet Grotesk', sans-serif",
             fontSize: '13px', fontWeight: 800, textTransform: 'uppercase',
             letterSpacing: '0.1em', color: '#1A1A1A',
           }}>
