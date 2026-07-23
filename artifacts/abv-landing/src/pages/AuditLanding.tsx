@@ -97,7 +97,36 @@ export function AuditLanding() {
           .audit-form-row { grid-template-columns: 1fr; }
         }
 
-        /* ── Video band: cap height in normal (scrollable) mode ── */
+        /* ── Header: mobile stacks logo + eyebrow vertically ── */
+        .audit-header {
+          position: relative;
+          display: flex;
+          align-items: center;
+        }
+        .audit-header-eyebrow {
+          position: absolute; left: 0; right: 0;
+          text-align: center;
+          font-family: 'Cabinet Grotesk', sans-serif;
+          font-size: 13px; font-weight: 800;
+          text-transform: uppercase; letter-spacing: 0.1em;
+          color: #1A1A1A;
+        }
+        @media (max-width: 699px) {
+          .audit-header {
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px !important;
+          }
+          .audit-header-eyebrow {
+            position: static;
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            text-align: center;
+          }
+        }
+
+        /* ── Video band: cap height on desktop, full-bleed on mobile ── */
         .audit-video-band {
           max-height: 38vh;
           overflow: hidden;
@@ -108,6 +137,17 @@ export function AuditLanding() {
           aspect-ratio: 16 / 9;
           margin: 0 auto;
           max-width: 100%;
+        }
+        @media (max-width: 699px) {
+          .audit-video-band {
+            max-height: none;
+            overflow: visible;
+            padding: 0 !important;
+          }
+          .audit-video-wrap {
+            height: auto;
+            width: 100%;
+          }
         }
 
         /* ── Grid: desktop 2-col, mobile reordered ── */
@@ -176,22 +216,14 @@ export function AuditLanding() {
         flexDirection: 'column',
       }}>
         {/* Logo bar */}
-        <div style={{
+        <div className="audit-header" style={{
           padding: '10px 24px',
           borderBottom: '1px solid var(--border)',
           background: 'var(--bg-primary)',
           flexShrink: 0,
-          position: 'relative',
-          display: 'flex',
-          alignItems: 'center',
         }}>
           <img src="/images/abv-wordmark.png" alt="Attraction by Video" style={{ height: '34px', width: 'auto', flexShrink: 0, position: 'relative', zIndex: 1 }} />
-          <span style={{
-            position: 'absolute', left: 0, right: 0, textAlign: 'center',
-            fontFamily: "'Cabinet Grotesk', sans-serif",
-            fontSize: '13px', fontWeight: 800, textTransform: 'uppercase',
-            letterSpacing: '0.1em', color: '#1A1A1A',
-          }}>
+          <span className="audit-header-eyebrow">
             A free YouTube channel audit for real estate agents
           </span>
         </div>
