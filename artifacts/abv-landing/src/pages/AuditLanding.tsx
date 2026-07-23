@@ -97,6 +97,19 @@ export function AuditLanding() {
           .audit-form-row { grid-template-columns: 1fr; }
         }
 
+        /* ── Video band: cap height in normal (scrollable) mode ── */
+        .audit-video-band {
+          max-height: 38vh;
+          overflow: hidden;
+        }
+        .audit-video-wrap {
+          height: calc(38vh - 32px);
+          width: auto;
+          aspect-ratio: 16 / 9;
+          margin: 0 auto;
+          max-width: 100%;
+        }
+
         /* ── Grid: desktop 2-col, mobile reordered ── */
         .audit-grid {
           display: grid;
@@ -130,6 +143,7 @@ export function AuditLanding() {
           /* Video band expands to fill all spare space */
           .audit-video-band {
             flex: 1 !important;
+            max-height: none !important;
             min-height: 0 !important;
             padding: 16px 24px !important;
             display: flex !important;
