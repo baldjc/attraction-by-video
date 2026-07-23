@@ -120,8 +120,8 @@ export function AuditLanding() {
           .audit-form  { grid-area: form; }
         }
 
-        /* ── No-scroll desktop layout ── */
-        @media (min-width: 900px) and (min-height: 700px) {
+        /* ── No-scroll desktop layout — only on tall screens ── */
+        @media (min-width: 900px) and (min-height: 760px) {
           .audit-page {
             height: 100dvh !important;
             min-height: 0 !important;
@@ -179,11 +179,10 @@ export function AuditLanding() {
 
         {/* Main content */}
         <div className="audit-content" style={{
-          flex: 1,
           display: 'flex',
           alignItems: 'flex-start',
           justifyContent: 'center',
-          padding: '24px 24px 32px',
+          padding: '32px 24px 40px',
         }}>
           <div className="audit-grid" style={{ width: '100%', maxWidth: '1040px' }}>
 
@@ -203,14 +202,14 @@ export function AuditLanding() {
                 lineHeight: 1.1,
                 letterSpacing: '-0.025em',
                 color: 'var(--text-primary)',
-                marginBottom: '10px',
+                marginBottom: '14px',
               }}>
                 Find out exactly what's stopping your YouTube channel from bringing you leads.
               </h1>
 
               <p style={{
                 fontSize: '14px', color: 'var(--text-secondary)',
-                lineHeight: 1.6, margin: 0,
+                lineHeight: 1.65, marginBottom: '24px',
               }}>
                 We score your channel against the 16 principles that turn views into real estate
                 clients, then send you a personalised report within 48 hours. No call required.
