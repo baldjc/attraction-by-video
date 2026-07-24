@@ -46,12 +46,12 @@ const timelineSteps = [
     desc: 'Check your phone — we just sent you a confirmation text.',
   },
   {
-    time: 'Next 48 hours',
+    time: 'Next 24 hours',
     desc: 'We run your full 16-point Attraction Audit.',
   },
   {
     time: "When it's ready",
-    desc: "We'll text you a link to book your 15-minute walkthrough call.",
+    desc: "We'll send you your Attraction Score and a special opportunity.",
   },
 ];
 
