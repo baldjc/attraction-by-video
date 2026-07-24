@@ -146,7 +146,7 @@ export function ThankYou() {
             maxWidth: '520px',
             margin: '0 auto',
           }}>
-            We need 48 hours to analyse your channel across our 16-point Attraction system. We'll text you to book your walkthrough call as soon as it's ready.
+            We need up to 24 hours to analyse your channel across our 16-point Attraction system. We'll text you when it's ready and in your inbox.
           </p>
 
           {/* WHAT TO EXPECT CARD */}
