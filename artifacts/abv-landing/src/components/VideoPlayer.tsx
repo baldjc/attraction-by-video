@@ -93,6 +93,7 @@ export function VideoPlayer({ slot, unmuteLabel = 'Click to hear Jared', classNa
         autoPlay
         loop
         playsInline
+        preload="auto"
         style={videoStyle}
       />
 
