@@ -1,0 +1,39 @@
+Build a new standalone page in the front-end repo at the route /discovery-call. This is a booking page for people arriving from their Attraction Audit report, not part of the main site navigation.
+
+Layout and behaviour:
+
+The page does not render the global site header/nav or the global footer. If a header is needed, show only the Attraction logo, not linked to anything and not clickable through to the main site.
+Single column, centred, mobile first. Generous spacing. Fast load, no heavy assets.
+Use the existing Attraction brand colours, fonts, and heading styles so it is visually consistent with attractionbyvideo.com and the /audit page.
+No pricing, no membership or Done-For-You content, no links that leave the page. The only interactive element is the embedded booking calendar.
+
+Page content, in order:
+
+Eyebrow line, small uppercase: YOU'VE SEEN YOUR AUDIT. THIS IS THE NEXT STEP.
+Headline (H1): Book your 15-minute discovery call.
+Subhead: You've seen your score and the three gaps holding your channel back. This call is where we talk through what fixing them looks like, and whether Attraction by Video is the right fit for how you want to grow. It's a fit conversation, not a sales presentation. If it's not a fit, I'll say so.
+A short list under the small heading In 15 minutes we'll cover: with these three items: The short version of your audit: which of your three gaps matters most, and why / What your first 30 days inside Attraction would look like / An honest answer on fit, in both directions
+A small line above the widget: Pick a time that works. The calendar shows my live availability, in your time zone.
+The GoHighLevel booking widget, embedded exactly as below.
+A short note under the widget: You'll get a confirmation right away, plus a reminder before we talk. If something comes up, use the link in your confirmation email to reschedule. No need to explain.
+
+Booking widget embed (use exactly this widget ID):
+
+html
+<iframe src="https://api.leadconnectorhq.com/widget/booking/GHR85KB1gUlyfxBhEoYw" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="GHR85KB1gUlyfxBhEoYw_1784911701546"></iframe>
+<script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
+
+Embed implementation notes:
+
+If the site is React/Next, don't paste the <script> tag into JSX. Render the iframe, then load https://link.msgsndr.com/js/form_embed.js after the component mounts (e.g., next/script with a lazy strategy, or appending the script tag in a useEffect). That script handles the iframe's dynamic resizing.
+Wrap the iframe in a centred container with a sensible max width (roughly 900px) and give the iframe a min-height fallback of around 700px so the widget isn't collapsed to zero height before the resize script kicks in.
+Do not add sandbox attributes or lazy-load the iframe in a way that blocks the widget's scripts.
+
+Acceptance:
+
+Visiting /discovery-call shows only the elements above, with no global nav or footer and no outbound links.
+The booking widget loads, shows available slots, and a test booking completes successfully on both desktop and a phone.
+The test booking shows up in GHL and on the connected Google calendar.
+Nothing on the page mentions price, membership tiers, or Done-For-You.
+
+Before publishing: if a page already exists at /discovery-call, this replaces it. Confirm with Jared first if that route is currently in use elsewhere.
