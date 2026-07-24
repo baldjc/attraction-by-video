@@ -14,13 +14,55 @@ interface VideoConfig {
   audit: string | null;
 }
 
+// ── URL-type helpers ──────────────────────────────────────────────────────────
+
+function isHLSUrl(url: string): boolean {
+  return url.endsWith('.m3u8');
+}
+
+function isBunnyEmbed(url: string): boolean {
+  return url.includes('mediadelivery.net');
+}
+
+function canPlayHLSNatively(): boolean {
+  try {
+    const v = document.createElement('video');
+    return v.canPlayType('application/vnd.apple.mpegurl') !== '';
+  } catch {
+    return false;
+  }
+}
+
+// ── hls.js CDN loader (singleton promise) ────────────────────────────────────
+
+let hlsScriptPromise: Promise<void> | null = null;
+
+function loadHlsScript(): Promise<void> {
+  if (hlsScriptPromise) return hlsScriptPromise;
+  hlsScriptPromise = new Promise<void>((resolve, reject) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    if ((window as any).Hls) { resolve(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/hls.js/latest/hls.min.js';
+    s.onload = () => resolve();
+    s.onerror = () => { hlsScriptPromise = null; reject(new Error('Failed to load hls.js')); };
+    document.head.appendChild(s);
+  });
+  return hlsScriptPromise;
+}
+
+// ── Component ─────────────────────────────────────────────────────────────────
+
 export function VideoPlayer({ slot, unmuteLabel = 'Click to hear Jared', className, style }: VideoPlayerProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const hlsRef = useRef<any>(null);
   const [muted, setMuted] = useState(true);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [playing, setPlaying] = useState(false);
 
+  // Fetch video URL from site config
   useEffect(() => {
     fetch('/api/public/video-config')
       .then(r => r.json())
@@ -31,9 +73,72 @@ export function VideoPlayer({ slot, unmuteLabel = 'Click to hear Jared', classNa
       .catch(() => setLoading(false));
   }, [slot]);
 
+  // Set up video source (HLS or plain MP4)
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !videoUrl) return;
+    if (!video || !videoUrl || isBunnyEmbed(videoUrl)) return;
+
+    let cancelled = false;
+
+    // Tear down any previous hls.js instance
+    if (hlsRef.current) {
+      hlsRef.current.destroy();
+      hlsRef.current = null;
+    }
+
+    if (isHLSUrl(videoUrl)) {
+      if (canPlayHLSNatively()) {
+        // Safari — native HLS
+        video.src = videoUrl;
+        video.play().then(() => { if (!cancelled) setPlaying(true); }).catch(() => {});
+      } else {
+        // Chrome / Firefox / Edge — hls.js
+        loadHlsScript()
+          .then(() => {
+            if (cancelled) return;
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            const Hls = (window as any).Hls;
+            if (Hls && Hls.isSupported()) {
+              const hls = new Hls();
+              hlsRef.current = hls;
+              hls.loadSource(videoUrl);
+              hls.attachMedia(video);
+              hls.on(Hls.Events.MANIFEST_PARSED, () => {
+                if (!cancelled) {
+                  video.play().then(() => { if (!cancelled) setPlaying(true); }).catch(() => {});
+                }
+              });
+            } else {
+              // hls.js not supported — try native as last resort
+              video.src = videoUrl;
+              video.play().catch(() => {});
+            }
+          })
+          .catch(() => {
+            if (!cancelled) {
+              video.src = videoUrl;
+              video.play().catch(() => {});
+            }
+          });
+      }
+    } else {
+      // Plain MP4 — set src and let IntersectionObserver trigger play
+      video.src = videoUrl;
+    }
+
+    return () => {
+      cancelled = true;
+      if (hlsRef.current) {
+        hlsRef.current.destroy();
+        hlsRef.current = null;
+      }
+    };
+  }, [videoUrl]);
+
+  // IntersectionObserver — autoplay/pause as video enters/leaves viewport
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !videoUrl || isBunnyEmbed(videoUrl)) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -58,6 +163,7 @@ export function VideoPlayer({ slot, unmuteLabel = 'Click to hear Jared', classNa
     if (!playing) video.play().then(() => setPlaying(true)).catch(() => {});
   };
 
+  // ── Loading state ───────────────────────────────────────────────────────────
   if (loading) {
     return (
       <div style={{ ...wrapperStyle, ...style }} className={className}>
@@ -66,6 +172,7 @@ export function VideoPlayer({ slot, unmuteLabel = 'Click to hear Jared', classNa
     );
   }
 
+  // ── No video configured ─────────────────────────────────────────────────────
   if (!videoUrl) {
     return (
       <div style={{ ...wrapperStyle, ...style }} className={className}>
@@ -84,16 +191,33 @@ export function VideoPlayer({ slot, unmuteLabel = 'Click to hear Jared', classNa
     );
   }
 
+  // ── Bunny embed iframe ──────────────────────────────────────────────────────
+  if (isBunnyEmbed(videoUrl)) {
+    return (
+      <div
+        style={{ ...wrapperStyle, aspectRatio: 'unset', paddingTop: '56.25%', ...style }}
+        className={className}
+      >
+        <iframe
+          src={videoUrl}
+          style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 'none' }}
+          loading="lazy"
+          allowFullScreen
+          allow="accelerometer;gyroscope;autoplay;encrypted-media;picture-in-picture;fullscreen"
+        />
+      </div>
+    );
+  }
+
+  // ── HLS or plain MP4 ────────────────────────────────────────────────────────
   return (
     <div style={{ ...wrapperStyle, ...style }} className={className}>
       <video
         ref={videoRef}
-        src={videoUrl}
         muted
         autoPlay
         loop
         playsInline
-        preload="auto"
         style={videoStyle}
       />
 
@@ -108,6 +232,8 @@ export function VideoPlayer({ slot, unmuteLabel = 'Click to hear Jared', classNa
     </div>
   );
 }
+
+// ── Styles ────────────────────────────────────────────────────────────────────
 
 const wrapperStyle: React.CSSProperties = {
   position: 'relative',

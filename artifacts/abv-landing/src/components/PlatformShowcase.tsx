@@ -6,20 +6,19 @@ export function PlatformShowcase() {
   const [score, setScore] = useState(0);
 
   useEffect(() => {
-    if (isVisible) {
-      let current = 0;
-      const target = 7.2;
-      const interval = setInterval(() => {
-        current += 0.1;
-        if (current >= target) {
-          setScore(target);
-          clearInterval(interval);
-        } else {
-          setScore(Number(current.toFixed(1)));
-        }
-      }, 30);
-      return () => clearInterval(interval);
-    }
+    if (!isVisible) return;
+    let current = 0;
+    const target = 7.2;
+    const interval = setInterval(() => {
+      current += 0.1;
+      if (current >= target) {
+        setScore(target);
+        clearInterval(interval);
+      } else {
+        setScore(Number(current.toFixed(1)));
+      }
+    }, 30);
+    return () => clearInterval(interval);
   }, [isVisible]);
 
   return (
