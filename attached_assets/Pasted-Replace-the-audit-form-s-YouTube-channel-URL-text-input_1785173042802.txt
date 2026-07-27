@@ -1,0 +1,70 @@
+Replace the /audit form's YouTube channel URL text input with a smart
+channel picker. Keep the page's existing design system exactly — same
+fonts, colours, spacing, input/card/error styles. No new fonts, no
+one-off styles. Adapt to how this app is actually structured; if this
+repo genuinely cannot host a server-side endpoint (static-only), STOP
+and tell me that instead of exposing the API key in the browser.
+
+1. BACKEND: CHANNEL SEARCH + RESOLVE ENDPOINT.
+   Create a server-side endpoint (e.g. /api/channel-lookup) that the
+   form calls. The YouTube Data API key lives in a server env var
+   (YOUTUBE_API_KEY) and is NEVER shipped to the client. Two modes:
+   - resolve: input is a URL or @handle → resolve via the channels
+     endpoint (forHandle / id) → return one channel or not_found.
+   - search: input is free text → YouTube search.list, type=channel,
+     maxResults=5 → hydrate results with channels.list for stats →
+     return up to 5 channels.
+   Each returned channel: { channelId, title, handle, thumbnailUrl,
+   subscriberCount, videoCount, canonicalUrl }.
+   Guard rails: reject inputs under 3 characters; debounce is client-
+   side but also rate-limit the endpoint modestly (e.g. 10 req/min/IP);
+   on any YouTube API error return { degraded: true } rather than 500.
+
+2. THE FIELD. One input, label "Your YouTube channel", placeholder
+   "Paste your channel link or search your channel name".
+   - If the input parses as a YouTube URL or @handle → call resolve on
+     blur or after a 500ms pause → on success, swap the input for a
+     CONFIRMATION CARD: thumbnail, channel title, @handle, "X videos ·
+     Y subscribers", and a small "Not your channel?" link that clears
+     back to the input. Reject video links (watch?v=, /shorts/,
+     youtu.be/<id>) inline: "That's a link to a video — we need your
+     channel."
+   - Otherwise treat it as a name search → after a 500ms typing pause
+     and ≥3 chars, call search → render up to 5 results as a dropdown
+     list (thumbnail, title, @handle, subscriber count), keyboard and
+     touch friendly → tapping one lands on the same confirmation card.
+   - not_found / empty results → helper text: "We couldn't find that
+     channel — try pasting the link from your YouTube app (Share →
+     Copy link)."
+
+3. SUBMIT RULES. The form submits ONLY when either (a) a channel is
+   confirmed (card showing), or (b) the "I don't have a channel yet"
+   checkbox is checked. Add that checkbox under the field; when
+   checked, hide the picker and post no_channel_yet=true.
+   On confirmed submit, post to GHL: the canonical URL in the EXISTING
+   youtube_channel_url field (unchanged name — the GHL mapping depends
+   on it), PLUS new fields youtube_channel_id and
+   youtube_channel_title.
+
+4. GRACEFUL DEGRADATION. If the lookup endpoint returns degraded:true
+   or fails entirely, the field falls back to a plain URL input with
+   client-side shape validation (must look like a YouTube channel URL
+   or @handle; video links rejected) and submits the typed URL exactly
+   as today. A lead must never be unable to submit because our search
+   is down. Log degraded submissions.
+
+5. DO NOT rename or remove any existing form fields; only add the two
+   new ones. Do not change the GHL posting mechanism.
+
+VERIFY before calling this done, on desktop AND a phone-width viewport:
+(a) type "chamberlain group real estate" → results appear → tap one →
+    confirmation card shows → submit succeeds with channelId present
+    in the GHL payload;
+(b) paste https://youtube.com/@chamberlaingroup → card appears without
+    a search;
+(c) paste a watch?v= video link → inline error, no submit;
+(d) check "I don't have a channel yet" → picker hides, submit succeeds
+    with no_channel_yet=true;
+(e) temporarily break the lookup endpoint → field degrades to URL
+    input and a valid pasted URL still submits.
+Screenshot each state.
