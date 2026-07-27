@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { VideoPlayer } from '../components/VideoPlayer';
+import { ChannelPicker, type ConfirmedChannel } from '../components/ChannelPicker';
 
 interface FormData {
   name: string;
@@ -34,6 +35,8 @@ export function AuditLanding() {
     name: '', email: '', phone: '', youtubeUrl: '',
     currentCommission: '', desiredCommission: '',
   });
+  const [confirmedChannel, setConfirmedChannel] = useState<ConfirmedChannel | null>(null);
+  const [noChannel, setNoChannel] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [focused, setFocused] = useState<string | null>(null);
@@ -47,6 +50,11 @@ export function AuditLanding() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Guard: must have a confirmed channel or no-channel checked
+    if (!noChannel && !confirmedChannel) {
+      setError("Please select your YouTube channel, or check \u201cI don\u2019t have a channel yet\u201d.");
+      return;
+    }
     setSubmitting(true);
     setError('');
     const params = new URLSearchParams(window.location.search);
@@ -60,7 +68,10 @@ export function AuditLanding() {
             name: formData.name,
             email: formData.email,
             phone: formData.phone,
-            youtube_channel_url: formData.youtubeUrl,
+            youtube_channel_url: noChannel ? '' : (confirmedChannel?.canonicalUrl ?? formData.youtubeUrl),
+            youtube_channel_id: noChannel ? '' : (confirmedChannel?.channelId ?? ''),
+            youtube_channel_title: noChannel ? '' : (confirmedChannel?.title ?? ''),
+            no_channel_yet: noChannel ? 'true' : 'false',
             Current_YouTube_Commission: formData.currentCommission,
             Desired_YouTube_Commission: formData.desiredCommission,
             utm_source: params.get('utm_source') || '',
@@ -304,20 +315,24 @@ export function AuditLanding() {
                     </div>
                   </div>
 
-                  {/* Row 2: Phone + YouTube URL */}
-                  <div className="audit-form-row">
+                  {/* Row 2: Phone */}
+                  <div className="audit-form-row" style={{ marginBottom: '12px' }}>
                     <div>
                       <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
                         Mobile Phone <span style={{ color: '#ff0033' }}>*</span>
                       </label>
                       <input type="tel" name="phone" required value={formData.phone} onChange={handleChange} {...fp('phone')} />
                     </div>
-                    <div>
-                      <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
-                        YouTube Channel URL <span style={{ color: '#ff0033' }}>*</span>
-                      </label>
-                      <input type="url" name="youtubeUrl" required placeholder="https://youtube.com/@you" value={formData.youtubeUrl} onChange={handleChange} {...fp('youtubeUrl')} />
-                    </div>
+                  </div>
+
+                  {/* Row 3: Channel Picker — full width */}
+                  <div style={{ marginBottom: '12px' }}>
+                    <ChannelPicker
+                      onConfirm={setConfirmedChannel}
+                      onNoChannel={setNoChannel}
+                      baseInput={baseInput}
+                      activeInput={activeInput}
+                    />
                   </div>
 
                   {error && (
