@@ -307,13 +307,14 @@ export function ChannelPicker({ onConfirm, onNoChannel, baseInput, activeInput }
           {/* Search results dropdown */}
           {state.kind === 'results' && state.channels.length > 0 && (
             <div style={{
-              position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 50,
+              position: 'absolute', bottom: 'calc(100% + 4px)', left: 0, right: 0, zIndex: 50,
               background: '#fff',
               border: '1px solid #e5e7eb',
               borderRadius: '8px',
-              boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
-              marginTop: '4px',
+              boxShadow: '0 -4px 24px rgba(0,0,0,0.12)',
               overflow: 'hidden',
+              maxHeight: '280px',
+              overflowY: 'auto',
             }}>
               {state.channels.map((ch) => (
                 <button
