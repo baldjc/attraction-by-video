@@ -365,27 +365,67 @@ export function AuditLanding() {
 
             </div>
 
-            {/* PROOF chips — below form on mobile, bottom-left on desktop */}
+            {/* PROOF — mini before/after */}
             <div className="audit-proof">
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                {[
-                  '$45M+ in real estate sold from YouTube leads in 2025',
-                  'A new video every week since June 2020',
-                  'The same 16-principle system 22 agents now run',
-                ].map((point, i) => (
-                  <div key={i} style={{
-                    display: 'flex', alignItems: 'flex-start', gap: '9px',
-                    padding: '7px 11px',
-                    background: 'rgba(61,195,255,0.06)',
-                    border: '1px solid rgba(61,195,255,0.15)',
-                    borderRadius: '8px',
-                    fontSize: '13px', fontWeight: 500,
-                    color: 'var(--text-primary)', lineHeight: 1.4,
-                  }}>
-                    <span style={{ color: 'var(--accent-azure)', flexShrink: 0 }}>&#10003;</span>
-                    {point}
+              <div style={{
+                background: 'var(--bg-dark)',
+                borderRadius: '16px',
+                overflow: 'hidden',
+                border: '1px solid rgba(255,255,255,0.07)',
+              }}>
+                {/* Label row */}
+                <div style={{
+                  display: 'grid', gridTemplateColumns: '1fr 1fr',
+                  borderBottom: '1px solid rgba(255,255,255,0.07)',
+                }}>
+                  <div style={{ padding: '10px 16px', display: 'flex', alignItems: 'center', gap: '6px', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
+                    <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'rgba(255,255,255,0.2)', flexShrink: 0 }} />
+                    <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'rgba(255,255,255,0.3)' }}>Without a system</span>
                   </div>
-                ))}
+                  <div style={{ padding: '10px 16px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent-azure)', flexShrink: 0 }} />
+                    <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--accent-azure)' }}>With the system</span>
+                  </div>
+                </div>
+
+                {/* Numbers row */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+                  <div style={{ padding: '16px 16px 12px', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
+                    <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: 'clamp(22px, 3vw, 32px)', color: 'rgba(255,255,255,0.22)', lineHeight: 1, letterSpacing: '-0.02em' }}>23,200</div>
+                    <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.25)', marginTop: '4px' }}>views in 2017</div>
+                  </div>
+                  <div style={{ padding: '16px 16px 12px' }}>
+                    <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: 'clamp(22px, 3vw, 32px)', color: '#fff', lineHeight: 1, letterSpacing: '-0.02em' }}>821,429</div>
+                    <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', marginTop: '4px' }}>views · past 365 days</div>
+                  </div>
+                </div>
+
+                {/* Result badges */}
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
+                  <div style={{ padding: '12px 16px', borderRight: '1px solid rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.02)' }}>
+                    <div style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(255,255,255,0.2)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '2px' }}>💰 Volume sold</div>
+                    <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 800, fontSize: '16px', color: 'rgba(255,255,255,0.2)', lineHeight: 1.1 }}>$0</div>
+                    <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.15)', marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>from YouTube · 2017</div>
+                  </div>
+                  <div style={{ padding: '12px 16px', background: 'rgba(61,195,255,0.06)' }}>
+                    <div style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(61,195,255,0.7)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '2px' }}>💰 Volume sold</div>
+                    <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 800, fontSize: '16px', color: '#fff', lineHeight: 1.1 }}>$44M</div>
+                    <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.35)', marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>from YouTube only · 2025</div>
+                  </div>
+                </div>
+
+                {/* Footer callout */}
+                <div style={{
+                  padding: '10px 16px',
+                  borderTop: '1px solid rgba(255,255,255,0.07)',
+                  background: 'rgba(255,255,255,0.02)',
+                  textAlign: 'center',
+                  fontSize: '11px',
+                  color: 'rgba(255,255,255,0.3)',
+                  lineHeight: 1.4,
+                }}>
+                  Same agent. Same market. <span style={{ color: 'var(--accent-azure)' }}>Different system.</span>
+                </div>
               </div>
             </div>
 
