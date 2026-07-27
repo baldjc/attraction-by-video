@@ -366,7 +366,7 @@ export function AuditLanding() {
             </div>
 
             {/* PROOF — mini before/after */}
-            <div className="audit-proof">
+            <div className="audit-proof" style={{ marginTop: '-12px' }}>
               <div style={{
                 background: 'var(--bg-dark)',
                 borderRadius: '16px',
@@ -391,8 +391,8 @@ export function AuditLanding() {
                 {/* Numbers row */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
                   <div style={{ padding: '16px 16px 12px', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
-                    <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: 'clamp(22px, 3vw, 32px)', color: 'rgba(255,255,255,0.22)', lineHeight: 1, letterSpacing: '-0.02em' }}>23,200</div>
-                    <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.25)', marginTop: '4px' }}>views in 2017</div>
+                    <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: 'clamp(22px, 3vw, 32px)', color: 'rgba(255,255,255,0.5)', lineHeight: 1, letterSpacing: '-0.02em' }}>23,200</div>
+                    <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', marginTop: '4px' }}>views in 2017</div>
                   </div>
                   <div style={{ padding: '16px 16px 12px' }}>
                     <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: 'clamp(22px, 3vw, 32px)', color: '#fff', lineHeight: 1, letterSpacing: '-0.02em' }}>821,429</div>
@@ -403,9 +403,9 @@ export function AuditLanding() {
                 {/* Result badges */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
                   <div style={{ padding: '12px 16px', borderRight: '1px solid rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.02)' }}>
-                    <div style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(255,255,255,0.2)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '2px' }}>💰 Volume sold</div>
-                    <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 800, fontSize: '16px', color: 'rgba(255,255,255,0.2)', lineHeight: 1.1 }}>$0</div>
-                    <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.15)', marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>from YouTube · 2017</div>
+                    <div style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '2px' }}>💰 Volume sold</div>
+                    <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 800, fontSize: '16px', color: 'rgba(255,255,255,0.5)', lineHeight: 1.1 }}>$0</div>
+                    <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.35)', marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>from YouTube · 2017</div>
                   </div>
                   <div style={{ padding: '12px 16px', background: 'rgba(61,195,255,0.06)' }}>
                     <div style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(61,195,255,0.7)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '2px' }}>💰 Volume sold</div>
