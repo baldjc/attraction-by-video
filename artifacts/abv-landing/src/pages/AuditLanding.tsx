@@ -320,36 +320,6 @@ export function AuditLanding() {
                     </div>
                   </div>
 
-                  {/* Row 3: GCI fields */}
-                  <div className="audit-form-row" style={{ marginBottom: '16px' }}>
-                    <div>
-                      <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
-                        Current annual GCI <span style={{ fontSize: '11px', fontWeight: 400, color: '#9ca3af' }}>(optional)</span>
-                      </label>
-                      <select name="currentCommission" value={formData.currentCommission} onChange={handleChange} {...fp('currentCommission')}>
-                        <option value="">Select...</option>
-                        <option value="$0 — haven't started">$0 — haven't started</option>
-                        <option value="Under $50K">Under $50K</option>
-                        <option value="$50-100K">$50-100K</option>
-                        <option value="$100-250K">$100-250K</option>
-                        <option value="$250K+">$250K+</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
-                        GCI goal <span style={{ fontSize: '11px', fontWeight: 400, color: '#9ca3af' }}>(optional)</span>
-                      </label>
-                      <select name="desiredCommission" value={formData.desiredCommission} onChange={handleChange} {...fp('desiredCommission')}>
-                        <option value="">Select...</option>
-                        <option value="$50-100K">$50-100K</option>
-                        <option value="$100-250K">$100-250K</option>
-                        <option value="$250K-500K">$250K-500K</option>
-                        <option value="$500K-$1M">$500K-$1M</option>
-                        <option value="$1M+">$1M+</option>
-                      </select>
-                    </div>
-                  </div>
-
                   {error && (
                     <div style={{
                       marginBottom: '12px', padding: '10px 14px',
