@@ -178,6 +178,8 @@ export function AuditLanding() {
               "copy  form"
               "proof form";
             grid-template-rows: auto 1fr;
+            column-gap: clamp(16px, 2.5vw, 40px);
+            row-gap: 10px;
           }
           .audit-copy  { grid-area: copy; }
           .audit-proof { grid-area: proof; align-self: start; }
@@ -366,7 +368,7 @@ export function AuditLanding() {
             </div>
 
             {/* PROOF — mini before/after */}
-            <div className="audit-proof" style={{ marginTop: '-12px' }}>
+            <div className="audit-proof">
               <div style={{
                 background: 'var(--bg-dark)',
                 borderRadius: '16px',
@@ -424,7 +426,7 @@ export function AuditLanding() {
                   color: 'rgba(255,255,255,0.3)',
                   lineHeight: 1.4,
                 }}>
-                  Same agent. Same market. <span style={{ color: 'var(--accent-azure)' }}>Different system.</span>
+                  Jared's Results with the <span style={{ color: 'var(--accent-azure)' }}>Attraction System</span>
                 </div>
               </div>
             </div>
