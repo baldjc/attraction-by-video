@@ -38,13 +38,6 @@ function LandingPage() {
       {/* 1. Hook — hero with single primary CTA */}
       <Hero />
 
-      {/* 1b. VSL — auto-play video */}
-      <section style={{ background: 'var(--bg-dark)', padding: '0 24px 56px' }}>
-        <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          <VideoPlayer slot="homepage" unmuteLabel="Click to hear Jared" />
-        </div>
-      </section>
-
       {/* 2. Empathy — establish the problem / why this matters */}
       <Problem />
 
