@@ -18,8 +18,11 @@ router.get("/public/video-config", async (_req, res) => {
         if (!url) return null;
         return url.replace(/^https?:\/\/localhost:\d+/, 'https://members.attractionbyvideo.com');
       };
+      const audit = rewrite(data.audit);
+      // Fall back homepage → audit if no dedicated homepage video is set
+      const homepage = rewrite(data.homepage) ?? audit;
       res.set("Cache-Control", "no-store");
-      res.json({ homepage: rewrite(data.homepage), audit: rewrite(data.audit) });
+      res.json({ homepage, audit });
       return;
     }
   } catch {
