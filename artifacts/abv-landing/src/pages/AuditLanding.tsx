@@ -336,7 +336,7 @@ export function AuditLanding() {
                   marginBottom: '14px',
                 }}>
                   Realtors who've posted 20+ YouTube videos and got 0 clients:{' '}
-                  <span style={{ color: 'var(--accent-crimson)' }}>this free audit shows you why.</span>
+                  <span style={{ color: 'var(--accent-crimson)' }}>this free audit shows you exactly why.</span>
                 </h1>
 
                 {/* Sub-headline */}
@@ -349,9 +349,9 @@ export function AuditLanding() {
 
                 {/* Bullets */}
                 <ul className="audit-bullets">
-                  <li>Your channel's "Attraction Score" out of 100 (based on 16 principles).</li>
-                  <li>3 money videos to film next (titles + angles, for your market).</li>
-                  <li>Red flags in your channel art, hooks, and calls‑to‑action that are quietly repelling buyers and sellers.</li>
+                  <li>why it isn't bringing you clients yet</li>
+                  <li>the 3 videos to publish in the next 30 days to add 1–2 extra deals</li>
+                  <li>what to stop doing so you're not wasting your next uploads</li>
                 </ul>
               </div>
 
@@ -412,7 +412,7 @@ export function AuditLanding() {
                   lineHeight: 1.5,
                   textAlign: 'center',
                 }}>
-                  Same market. Same broker. Different system. You'll see the exact system in your audit.
+                  Same market. Same broker. Different system. Your audit shows you this system applied to your channel.
                 </p>
               </div>
 
@@ -511,6 +511,14 @@ export function AuditLanding() {
                     >
                       Continue – Personalize My Audit →
                     </button>
+
+                    <p style={{
+                      fontSize: '11px', color: '#9ca3af',
+                      lineHeight: 1.55, textAlign: 'center',
+                      marginTop: '10px',
+                    }}>
+                      No sales call required. You’ll get your written audit within 48 hours. If you want help fixing it, you can book a 15‑minute walkthrough after you see your results.
+                    </p>
                   </form>
                 )}
 
@@ -584,7 +592,7 @@ export function AuditLanding() {
                       lineHeight: 1.55, textAlign: 'center',
                       marginBottom: '12px',
                     }}>
-                      No sales call required. You'll get your written audit within 48 hours. If you want help fixing it, you can book a 15‑minute walkthrough after you see your results.
+                      I’ll use this to tailor the 3 videos I recommend. Be honest so the plan actually fits.
                     </p>
 
                     <button

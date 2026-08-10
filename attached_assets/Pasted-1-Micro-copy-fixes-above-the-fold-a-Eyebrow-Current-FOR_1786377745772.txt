@@ -1,0 +1,57 @@
+1. Micro copy fixes (above the fold)
+a) Eyebrow
+Current: “FOR REAL ESTATE AGENTS POSTING ON YOUTUBE”
+Keep as-is. Good avatar callout.
+
+b) Headline
+Looks right. One small tweak for rhythm:
+
+Realtors who’ve posted 20+ YouTube videos and got 0 clients: this free audit shows you exactly why.
+
+Add “exactly” to increase perceived specificity. 
+$100M Offers, Page 77
+
+c) Sub-head
+What I see is essentially our script. Make sure it matches this word for word:
+
+I’ll personally score your channel against 16 proven principles and send you a personalized report in 48 hours showing:
+
+why it isn’t bringing you clients yet
+the 3 videos to publish in the next 30 days to add 1–2 extra deals
+what to stop doing so you’re not wasting your next uploads
+If any of those lines got “softened,” revert them. Clear outcomes beat clever phrasing. 
+$100M Offers, Page 32
+
+d) Proof card caption
+Under the black/red stats card, add this small grey text:
+
+Same market. Same broker. Different system. Your audit shows you this system applied to your channel.
+
+That’s using proof right at the opt-in to lift conversions. 
+$100M Playbook Proof Checklist, Page 31
+
+2. Form side: friction + trust
+You nailed the 2-step and progress bar.
+
+Ask Replit to add, under the Step 1 button (“Continue – Personalize My Audit”), this line in small grey text:
+
+No sales call required. You’ll get your written audit within 48 hours. If you want help fixing it, you can book a 15‑minute walkthrough after you see your results.
+
+This lowers fear of “trap call” and will bump form completion. 
+$100M Leads, Page 141
+
+On Step 2 (GCI questions), under the final button, add:
+
+I’ll use this to tailor the 3 videos I recommend. Be honest so the plan actually fits.
+
+This ties filling the fields to a benefit, which gets more people through the second step. 
+$100M Leads, Page 141
+
+3. Visual tweaks that affect conversion
+Send these as bullets:
+
+Change the hero video thumbnail so the yellow “NEVER TURN INTO A” text isn’t frozen over your hoodie. Use a clean frame where you look mid‑sentence and approachable.
+On mobile, ensure:
+Headline fits without breaking “Realtors…0 clients” into a weird orphan line.
+Form appears above the fold or with minimal scroll (video can shrink on mobile).
+Page speed and mobile layout alone can be worth a double-digit lift.
