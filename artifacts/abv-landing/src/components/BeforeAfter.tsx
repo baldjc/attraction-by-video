@@ -322,7 +322,7 @@ export function BeforeAfter() {
 
         {/* CTA */}
         <div style={{ textAlign: 'center', marginTop: '56px' }} className={`fade-up ${isVisible ? 'visible' : ''}`} >
-          <a href="#audit" style={{
+          <a href="/audit" style={{
             display: 'inline-block',
             background: '#fff',
             color: '#1A1A1A',

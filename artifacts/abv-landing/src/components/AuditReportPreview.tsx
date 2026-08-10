@@ -189,7 +189,7 @@ export function AuditReportPreview() {
           className={`fade-up ${isVisible ? 'visible' : ''}`}
           style={{ transitionDelay: '0.3s', textAlign: 'center', marginTop: '64px' }}
         >
-          <a href="#audit" style={{
+          <a href="/audit" style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '8px',

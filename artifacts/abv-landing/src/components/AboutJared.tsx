@@ -63,7 +63,7 @@ export function AboutJared() {
               I'm not a YouTube guru who's never sold a house. I'm a working agent who figured out how to make YouTube the most profitable thing in my business — and I want to help 1,000 agents do the same.
             </p>
 
-            <a href="#audit" style={{
+            <a href="/audit" style={{
               display: 'inline-flex',
               alignItems: 'center',
               padding: '16px 32px',

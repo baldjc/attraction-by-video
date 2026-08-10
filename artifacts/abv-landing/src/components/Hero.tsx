@@ -69,7 +69,7 @@ export function Hero() {
             </p>
 
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
-              <a href="#audit" style={{
+              <a href="/audit" style={{
                 padding: '16px 32px',
                 background: '#1A1A1A',
                 color: '#fff',

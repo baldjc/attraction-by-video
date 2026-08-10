@@ -92,7 +92,7 @@ export function Nav() {
           </a>
 
           {/* Free Audit — filled primary */}
-          <a href="#audit" style={{
+          <a href="/audit" style={{
             background: '#1A1A1A', color: '#FFFFFF', borderRadius: '9999px',
             padding: '10px 20px', fontSize: '12px', fontWeight: 600,
             textTransform: 'uppercase', letterSpacing: '0.04em',

@@ -26,7 +26,7 @@ export function FinalClose() {
           </p>
 
           <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="#audit" style={{
+            <a href="/audit" style={{
               display: 'inline-block',
               background: '#fff',
               color: '#1A1A1A',
