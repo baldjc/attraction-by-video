@@ -30,7 +30,18 @@ const activeInput: React.CSSProperties = {
   boxShadow: '0 0 0 3px rgba(61,195,255,0.12)',
 };
 
+const GCI_OPTIONS = [
+  { value: '', label: 'Select…' },
+  { value: 'under-50k', label: 'Under $50K' },
+  { value: '50k-100k', label: '$50K – $100K' },
+  { value: '100k-250k', label: '$100K – $250K' },
+  { value: '250k-500k', label: '$250K – $500K' },
+  { value: '500k-1m', label: '$500K – $1M' },
+  { value: 'over-1m', label: 'Over $1M' },
+];
+
 export function AuditLanding() {
+  const [step, setStep] = useState<1 | 2>(1);
   const [formData, setFormData] = useState<FormData>({
     name: '', email: '', phone: '', youtubeUrl: '',
     currentCommission: '', desiredCommission: '',
@@ -42,19 +53,25 @@ export function AuditLanding() {
   const [focused, setFocused] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = 'Get Your Free Attraction Audit — Attraction by Video';
+    document.title = 'Get Your Free 16-Point Attraction Audit — Attraction by Video';
   }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleStep1Continue = (e: React.FormEvent) => {
     e.preventDefault();
-    // Guard: must have a confirmed channel or no-channel checked
     if (!noChannel && !confirmedChannel) {
       setError("Please select your YouTube channel, or check \u201cI don\u2019t have a channel yet\u201d.");
       return;
     }
+    setError('');
+    setStep(2);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     setSubmitting(true);
     setError('');
     const params = new URLSearchParams(window.location.search);
@@ -85,14 +102,20 @@ export function AuditLanding() {
     } catch { setError('Something went wrong. Please try again.'); setSubmitting(false); }
   };
 
-  const fieldInput = (name: string): React.CSSProperties => ({
-    ...baseInput, ...(focused === name ? activeInput : {}),
-  });
-
   const fp = (name: string) => ({
     onFocus: () => setFocused(name),
     onBlur: () => setFocused(null),
-    style: fieldInput(name),
+    style: { ...baseInput, ...(focused === name ? activeInput : {}) },
+  });
+
+  const selectStyle = (name: string): React.CSSProperties => ({
+    ...baseInput,
+    appearance: 'none' as const,
+    backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")`,
+    backgroundRepeat: 'no-repeat',
+    backgroundPosition: 'right 14px center',
+    paddingRight: '38px',
+    ...(focused === name ? activeInput : {}),
   });
 
   return (
@@ -108,7 +131,7 @@ export function AuditLanding() {
           .audit-form-row { grid-template-columns: 1fr; }
         }
 
-        /* ── Header: mobile stacks logo + eyebrow vertically ── */
+        /* ── Header ── */
         .audit-header {
           position: relative;
           display: flex;
@@ -137,7 +160,7 @@ export function AuditLanding() {
           }
         }
 
-        /* ── Video band: cap height on desktop, full-bleed on mobile ── */
+        /* ── Video band ── */
         .audit-video-band {
           max-height: 38vh;
           overflow: hidden;
@@ -161,13 +184,13 @@ export function AuditLanding() {
           }
         }
 
-        /* ── Layout: mobile = stack, desktop = flex row ── */
+        /* ── Layout ── */
         .audit-grid {
           display: flex;
           flex-direction: column;
           gap: clamp(16px, 2.5vw, 32px);
         }
-        .audit-left  { display: flex; flex-direction: column; gap: 10px; }
+        .audit-left  { display: flex; flex-direction: column; gap: 14px; }
         .audit-proof { /* natural height on mobile */ }
 
         @media (min-width: 700px) {
@@ -181,14 +204,13 @@ export function AuditLanding() {
           .audit-proof { flex: 1; display: flex; flex-direction: column; }
         }
 
-        /* ── No-scroll desktop layout — only on tall screens ── */
+        /* ── No-scroll desktop layout ── */
         @media (min-width: 900px) and (min-height: 760px) {
           .audit-page {
             height: 100dvh !important;
             min-height: 0 !important;
             overflow: hidden;
           }
-          /* Video band expands to fill all spare space */
           .audit-video-band {
             flex: 1 !important;
             max-height: none !important;
@@ -199,7 +221,6 @@ export function AuditLanding() {
             align-items: center !important;
             justify-content: center !important;
           }
-          /* Video wrapper: sized by height, width follows 16:9 */
           .audit-video-wrap {
             height: 100% !important;
             width: auto !important;
@@ -207,13 +228,50 @@ export function AuditLanding() {
             max-width: 100% !important;
             margin: 0 auto;
           }
-          /* Content sits at natural height below the video */
           .audit-content {
             flex: 0 0 auto !important;
             overflow: visible !important;
             padding-top: clamp(10px, 1.5vh, 20px) !important;
             padding-bottom: clamp(10px, 1.5vh, 20px) !important;
           }
+        }
+
+        /* ── Progress bar ── */
+        .audit-progress-track {
+          height: 3px;
+          background: #e5e7eb;
+          border-radius: 99px;
+          overflow: hidden;
+          margin-bottom: 12px;
+        }
+        .audit-progress-fill {
+          height: 100%;
+          background: #1A1A1A;
+          border-radius: 99px;
+          transition: width 0.35s ease;
+        }
+
+        /* ── Bullet list ── */
+        .audit-bullets {
+          list-style: none;
+          padding: 0; margin: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+        }
+        .audit-bullets li {
+          display: flex;
+          gap: 9px;
+          font-size: 13px;
+          color: var(--text-secondary);
+          line-height: 1.5;
+        }
+        .audit-bullets li::before {
+          content: '✓';
+          color: var(--accent-azure);
+          font-weight: 700;
+          flex-shrink: 0;
+          margin-top: 1px;
         }
       `}</style>
 
@@ -223,7 +281,7 @@ export function AuditLanding() {
         display: 'flex',
         flexDirection: 'column',
       }}>
-        {/* Logo bar */}
+        {/* A. Top bar */}
         <div className="audit-header" style={{
           padding: '10px 24px',
           borderBottom: '1px solid var(--border)',
@@ -232,11 +290,11 @@ export function AuditLanding() {
         }}>
           <img src="/images/abv-wordmark.png" alt="Attraction by Video" style={{ height: '34px', width: 'auto', flexShrink: 0, position: 'relative', zIndex: 1 }} />
           <span className="audit-header-eyebrow">
-            A free YouTube channel audit for real estate agents
+            FREE 16‑POINT YOUTUBE CHANNEL AUDIT FOR REALTORS (US &amp; CANADA)
           </span>
         </div>
 
-        {/* Video — full width below logo */}
+        {/* Video */}
         <div className="audit-video-band" style={{ background: '#0d0d0d', padding: '16px 24px' }}>
           <div className="audit-video-wrap" style={{ maxWidth: '560px', margin: '0 auto', width: '100%' }}>
             <VideoPlayer slot="audit" unmuteLabel="Click to hear Jared" />
@@ -252,36 +310,52 @@ export function AuditLanding() {
         }}>
           <div className="audit-grid" style={{ width: '100%', maxWidth: '1040px' }}>
 
-            {/* LEFT COLUMN: copy + proof */}
+            {/* B. LEFT COLUMN: copy + proof */}
             <div className="audit-left">
 
-              {/* COPY — headline + subhead */}
+              {/* Copy */}
               <div className="audit-copy">
+                {/* Eyebrow */}
+                <p style={{
+                  fontSize: '12px', fontWeight: 700,
+                  textTransform: 'uppercase', letterSpacing: '0.1em',
+                  color: 'var(--accent-azure)',
+                  marginBottom: '10px',
+                }}>
+                  For real estate agents posting on YouTube
+                </p>
+
+                {/* Headline */}
                 <h1 style={{
                   fontFamily: "'Cabinet Grotesk', sans-serif",
                   fontWeight: 900,
-                  fontSize: 'clamp(22px, 2.6vw, 36px)',
-                  lineHeight: 1.1,
+                  fontSize: 'clamp(20px, 2.4vw, 34px)',
+                  lineHeight: 1.12,
                   letterSpacing: '-0.025em',
                   color: 'var(--text-primary)',
                   marginBottom: '14px',
                 }}>
-                  Find out exactly what's{' '}
-                  <span style={{ color: 'var(--accent-crimson)' }}>stopping</span>
-                  {' '}your YouTube channel from{' '}
-                  <span style={{ color: 'var(--accent-azure)' }}>bringing you leads.</span>
+                  Realtors who've posted 20+ YouTube videos and got 0 clients:{' '}
+                  <span style={{ color: 'var(--accent-crimson)' }}>this free audit shows you why.</span>
                 </h1>
 
+                {/* Sub-headline */}
                 <p style={{
                   fontSize: '14px', color: 'var(--text-secondary)',
-                  lineHeight: 1.65, marginBottom: '4px',
+                  lineHeight: 1.65, marginBottom: '12px',
                 }}>
-                  We score your channel against the 16 principles that turn views into real estate
-                  clients, then send you a personalised report within 48 hours. No call required.
+                  I'll personally score your channel against 16 proven principles and send you a personalized report in 48 hours showing:
                 </p>
+
+                {/* Bullets */}
+                <ul className="audit-bullets">
+                  <li>Your channel's "Attraction Score" out of 100 (based on 16 principles).</li>
+                  <li>3 money videos to film next (titles + angles, for your market).</li>
+                  <li>Red flags in your channel art, hooks, and calls‑to‑action that are quietly repelling buyers and sellers.</li>
+                </ul>
               </div>
 
-              {/* PROOF — mini before/after */}
+              {/* Proof panel */}
               <div className="audit-proof">
                 <div style={{
                   background: 'var(--bg-dark)',
@@ -293,65 +367,58 @@ export function AuditLanding() {
                   flexDirection: 'column',
                 }}>
                   {/* Label row */}
-                  <div style={{
-                    display: 'grid', gridTemplateColumns: '1fr 1fr',
-                    borderBottom: '1px solid rgba(255,255,255,0.07)',
-                  }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
                     <div style={{ padding: '10px 16px', display: 'flex', alignItems: 'center', gap: '6px', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
                       <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent-crimson)', flexShrink: 0 }} />
-                      <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--accent-crimson)' }}>Without a system</span>
+                      <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--accent-crimson)' }}>Before the Attraction System</span>
                     </div>
                     <div style={{ padding: '10px 16px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--accent-azure)', flexShrink: 0 }} />
-                      <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--accent-azure)' }}>With the system</span>
+                      <span style={{ fontSize: '9px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: 'var(--accent-azure)' }}>After the Attraction System</span>
                     </div>
                   </div>
 
                   {/* Numbers row */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
                     <div style={{ padding: '16px 16px 12px', borderRight: '1px solid rgba(255,255,255,0.07)' }}>
-                      <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: 'clamp(22px, 3vw, 32px)', color: 'rgba(255,255,255,0.5)', lineHeight: 1, letterSpacing: '-0.02em' }}>23,200</div>
-                      <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', marginTop: '4px' }}>views in 2017</div>
+                      <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: 'clamp(20px, 2.6vw, 30px)', color: 'rgba(255,255,255,0.5)', lineHeight: 1, letterSpacing: '-0.02em' }}>23,200</div>
+                      <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)', marginTop: '4px' }}>views (2017)</div>
                     </div>
                     <div style={{ padding: '16px 16px 12px' }}>
-                      <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: 'clamp(22px, 3vw, 32px)', color: '#fff', lineHeight: 1, letterSpacing: '-0.02em' }}>821,429</div>
-                      <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', marginTop: '4px' }}>views · past 365 days</div>
+                      <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: 'clamp(20px, 2.6vw, 30px)', color: '#fff', lineHeight: 1, letterSpacing: '-0.02em' }}>821,429</div>
+                      <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.45)', marginTop: '4px' }}>views (last 365 days)</div>
                     </div>
                   </div>
 
-                  {/* Result badges */}
+                  {/* Sales row */}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', borderTop: '1px solid rgba(255,255,255,0.07)' }}>
                     <div style={{ padding: '12px 16px', borderRight: '1px solid rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.02)' }}>
-                      <div style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(255,255,255,0.4)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '2px' }}>💰 Volume sold</div>
-                      <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 800, fontSize: '16px', color: 'rgba(255,255,255,0.5)', lineHeight: 1.1 }}>$0</div>
-                      <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.35)', marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>from YouTube · 2017</div>
+                      <div style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '3px' }}>Sales from YouTube</div>
+                      <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 800, fontSize: '18px', color: 'rgba(255,255,255,0.45)', lineHeight: 1.1 }}>$0</div>
                     </div>
                     <div style={{ padding: '12px 16px', background: 'rgba(61,195,255,0.06)' }}>
-                      <div style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(61,195,255,0.7)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '2px' }}>💰 Volume sold</div>
-                      <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 800, fontSize: '16px', color: '#fff', lineHeight: 1.1 }}>$44M</div>
-                      <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.35)', marginTop: '2px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>from YouTube only · 2025</div>
+                      <div style={{ fontSize: '10px', fontWeight: 700, color: 'rgba(61,195,255,0.65)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '3px' }}>Sales from YouTube</div>
+                      <div style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 800, fontSize: '18px', color: '#fff', lineHeight: 1.1 }}>$44M</div>
+                      <div style={{ fontSize: '9px', color: 'rgba(255,255,255,0.3)', marginTop: '2px' }}>YouTube only · 2025</div>
                     </div>
                   </div>
-
-                  {/* Footer callout */}
-                  <div style={{
-                    marginTop: 'auto',
-                    padding: '10px 16px',
-                    borderTop: '1px solid rgba(255,255,255,0.07)',
-                    background: 'rgba(255,255,255,0.02)',
-                    textAlign: 'center',
-                    fontSize: '11px',
-                    color: 'rgba(255,255,255,0.3)',
-                    lineHeight: 1.4,
-                  }}>
-                    Jared's Results with the <span style={{ color: 'var(--accent-azure)' }}>Attraction System</span>
-                  </div>
                 </div>
+
+                {/* Caption below card */}
+                <p style={{
+                  marginTop: '10px',
+                  fontSize: '11px',
+                  color: 'rgba(0,0,0,0.35)',
+                  lineHeight: 1.5,
+                  textAlign: 'center',
+                }}>
+                  Same market. Same broker. Different system. You'll see the exact system in your audit.
+                </p>
               </div>
 
             </div>{/* end audit-left */}
 
-            {/* FORM */}
+            {/* C. FORM */}
             <div className="audit-form">
               <div style={{
                 background: '#fff',
@@ -361,82 +428,182 @@ export function AuditLanding() {
                 boxShadow: '0 4px 24px rgba(0,0,0,0.07)',
                 flex: 1,
               }}>
+
+                {/* Progress bar */}
+                <div style={{ marginBottom: '4px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                    <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                      Step {step} of 2: {step === 1 ? 'Contact info' : 'Personalize your audit'}
+                    </span>
+                    <span style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{step === 1 ? '50%' : '100%'}</span>
+                  </div>
+                  <div className="audit-progress-track">
+                    <div className="audit-progress-fill" style={{ width: step === 1 ? '50%' : '100%' }} />
+                  </div>
+                </div>
+
+                {/* Form title */}
                 <p style={{
                   fontSize: '11px', fontWeight: 700, color: 'var(--text-muted)',
-                  textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 'clamp(10px, 1.5vh, 16px)',
+                  textTransform: 'uppercase', letterSpacing: '0.08em',
+                  marginBottom: 'clamp(10px, 1.5vh, 16px)',
                 }}>
-                  Tell us where to send your audit. Takes seconds.
+                  Tell me where to send your audit. Takes about 60 seconds.
                 </p>
 
-                <form onSubmit={handleSubmit}>
-                  {/* Row 1: Name + Email — Fix 2: uses .audit-form-row class */}
-                  <div className="audit-form-row">
-                    <div>
-                      <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
-                        Full Name <span style={{ color: '#ff0033' }}>*</span>
-                      </label>
-                      {/* Fix 4: plain text input, nothing inside */}
-                      <input type="text" name="name" required value={formData.name} onChange={handleChange} {...fp('name')} />
+                {/* ── STEP 1 ── */}
+                {step === 1 && (
+                  <form onSubmit={handleStep1Continue}>
+                    <div className="audit-form-row">
+                      <div>
+                        <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
+                          Full Name <span style={{ color: '#ff0033' }}>*</span>
+                        </label>
+                        <input type="text" name="name" required value={formData.name} onChange={handleChange} {...fp('name')} />
+                      </div>
+                      <div>
+                        <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
+                          Email <span style={{ color: '#ff0033' }}>*</span>
+                        </label>
+                        <input type="email" name="email" required value={formData.email} onChange={handleChange} {...fp('email')} />
+                      </div>
                     </div>
-                    <div>
-                      <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
-                        Email <span style={{ color: '#ff0033' }}>*</span>
-                      </label>
-                      <input type="email" name="email" required value={formData.email} onChange={handleChange} {...fp('email')} />
+
+                    <div className="audit-form-row" style={{ marginBottom: '12px' }}>
+                      <div>
+                        <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
+                          Mobile Phone <span style={{ color: '#ff0033' }}>*</span>
+                        </label>
+                        <input type="tel" name="phone" required value={formData.phone} onChange={handleChange} {...fp('phone')} />
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Row 2: Phone */}
-                  <div className="audit-form-row" style={{ marginBottom: '12px' }}>
-                    <div>
-                      <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
-                        Mobile Phone <span style={{ color: '#ff0033' }}>*</span>
-                      </label>
-                      <input type="tel" name="phone" required value={formData.phone} onChange={handleChange} {...fp('phone')} />
+                    <div style={{ marginBottom: '12px' }}>
+                      <ChannelPicker
+                        onConfirm={setConfirmedChannel}
+                        onNoChannel={setNoChannel}
+                        baseInput={baseInput}
+                        activeInput={activeInput}
+                      />
                     </div>
-                  </div>
 
-                  {/* Row 3: Channel Picker — full width */}
-                  <div style={{ marginBottom: '12px' }}>
-                    <ChannelPicker
-                      onConfirm={setConfirmedChannel}
-                      onNoChannel={setNoChannel}
-                      baseInput={baseInput}
-                      activeInput={activeInput}
-                    />
-                  </div>
+                    {error && (
+                      <div style={{
+                        marginBottom: '12px', padding: '10px 14px',
+                        background: 'rgba(255,0,51,0.06)', border: '1px solid rgba(255,0,51,0.2)',
+                        borderRadius: '8px', fontSize: '13px', color: 'var(--accent-crimson)',
+                      }}>{error}</div>
+                    )}
 
-                  {error && (
-                    <div style={{
-                      marginBottom: '12px', padding: '10px 14px',
-                      background: 'rgba(255,0,51,0.06)', border: '1px solid rgba(255,0,51,0.2)',
-                      borderRadius: '8px', fontSize: '13px', color: 'var(--accent-crimson)',
-                    }}>{error}</div>
-                  )}
+                    <button
+                      type="submit"
+                      style={{
+                        width: '100%', padding: '14px',
+                        background: '#1A1A1A',
+                        color: '#fff', borderRadius: '8px',
+                        fontSize: '15px', fontWeight: 600, border: 'none',
+                        cursor: 'pointer',
+                        transition: 'all 0.3s ease',
+                        fontFamily: "'Satoshi', sans-serif",
+                      }}
+                      onMouseOver={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.15)'; }}
+                      onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
+                    >
+                      Continue – Personalize My Audit →
+                    </button>
+                  </form>
+                )}
 
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    style={{
-                      width: '100%', padding: '14px',
-                      background: submitting ? '#666' : '#1A1A1A',
-                      color: '#fff', borderRadius: '8px',
-                      fontSize: '15px', fontWeight: 600, border: 'none',
-                      cursor: submitting ? 'not-allowed' : 'pointer',
-                      transition: 'all 0.3s ease',
-                      fontFamily: "'Satoshi', sans-serif",
-                    }}
-                    onMouseOver={(e) => { if (!submitting) { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.15)'; } }}
-                    onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
-                  >
-                    {submitting ? 'Submitting...' : 'Send Me My Free Audit'}
-                  </button>
-                </form>
+                {/* ── STEP 2 ── */}
+                {step === 2 && (
+                  <form onSubmit={handleSubmit}>
+                    <div style={{ marginBottom: '12px' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
+                        Roughly how much GCI did you earn in the last 12 months?
+                      </label>
+                      <select
+                        name="currentCommission"
+                        required
+                        value={formData.currentCommission}
+                        onChange={handleChange}
+                        onFocus={() => setFocused('currentCommission')}
+                        onBlur={() => setFocused(null)}
+                        style={selectStyle('currentCommission')}
+                      >
+                        {GCI_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+                      </select>
+                    </div>
+
+                    <div style={{ marginBottom: '16px' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
+                        What GCI are you aiming for in the next 12 months?
+                      </label>
+                      <select
+                        name="desiredCommission"
+                        required
+                        value={formData.desiredCommission}
+                        onChange={handleChange}
+                        onFocus={() => setFocused('desiredCommission')}
+                        onBlur={() => setFocused(null)}
+                        style={selectStyle('desiredCommission')}
+                      >
+                        {GCI_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+                      </select>
+                    </div>
+
+                    {error && (
+                      <div style={{
+                        marginBottom: '12px', padding: '10px 14px',
+                        background: 'rgba(255,0,51,0.06)', border: '1px solid rgba(255,0,51,0.2)',
+                        borderRadius: '8px', fontSize: '13px', color: 'var(--accent-crimson)',
+                      }}>{error}</div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      style={{
+                        width: '100%', padding: '14px',
+                        background: submitting ? '#666' : '#1A1A1A',
+                        color: '#fff', borderRadius: '8px',
+                        fontSize: '15px', fontWeight: 600, border: 'none',
+                        cursor: submitting ? 'not-allowed' : 'pointer',
+                        transition: 'all 0.3s ease',
+                        fontFamily: "'Satoshi', sans-serif",
+                        marginBottom: '8px',
+                      }}
+                      onMouseOver={(e) => { if (!submitting) { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.15)'; } }}
+                      onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
+                    >
+                      {submitting ? 'Sending…' : 'Send Me My Free 16‑Point Audit'}
+                    </button>
+
+                    {/* Trust copy */}
+                    <p style={{
+                      fontSize: '11px', color: '#9ca3af',
+                      lineHeight: 1.55, textAlign: 'center',
+                      marginBottom: '12px',
+                    }}>
+                      No sales call required. You'll get your written audit within 48 hours. If you want help fixing it, you can book a 15‑minute walkthrough after you see your results.
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => { setStep(1); setError(''); }}
+                      style={{
+                        width: '100%', padding: '8px',
+                        background: 'transparent', color: '#9ca3af',
+                        border: 'none', fontSize: '12px',
+                        cursor: 'pointer', fontFamily: "'Satoshi', sans-serif",
+                      }}
+                    >
+                      ← Back
+                    </button>
+                  </form>
+                )}
+
               </div>
-
             </div>
-
-            {/* PROOF — mini before/after */}
 
           </div>
         </div>

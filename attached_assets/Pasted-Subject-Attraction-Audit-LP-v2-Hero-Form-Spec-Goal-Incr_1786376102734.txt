@@ -1,0 +1,93 @@
+Subject: Attraction Audit LP v2 – Hero + Form Spec
+
+Goal:
+Increase LPV → lead from ~11% to 22–25% by tightening copy, clarifying who it’s for, and reducing perceived effort on the form. 
+$100M Leads, Page 140
+,
+$100M Leads, Page 141
+
+A. Top bar
+Replace current bar text with:
+
+FREE 16‑POINT YOUTUBE CHANNEL AUDIT FOR REALTORS (US & CANADA)
+
+Keep style the same.
+
+B. Hero left (headline, sub, bullets, proof)
+Replace the current headline/subhead block with this:
+
+Eyebrow (small text above headline):
+
+For real estate agents posting on YouTube
+
+Headline:
+
+Realtors who’ve posted 20+ YouTube videos and got 0 clients: this free audit shows you why.
+
+Sub‑headline:
+
+I’ll personally score your channel against 16 proven principles and send you a personalized report in 48 hours showing: – why it isn’t bringing you clients yet
+– the 3 videos to publish in the next 30 days to add 1–2 extra deals
+– what to stop doing so you’re not wasting your next uploads
+
+Bullet list (directly under subhead, 3 bullets):
+
+“Your channel’s ‘Attraction Score’ out of 100 (based on 16 principles).”
+“3 money videos to film next (titles + angles, for your market).”
+“Red flags in your channel art, hooks, and calls‑to‑action that are quietly repelling buyers and sellers.”
+Proof panel (the black stats card under this section):
+
+Keep the layout, change text to:
+
+Left column title: “Before the Attraction System”
+
+“23,200 views (2017)”
+“$0 in sales from YouTube”
+Right column title: “After the Attraction System”
+
+“821,429 views (last 365 days)”
+“$44M in real estate sold from YouTube only (2025)”
+Add a caption under the card:
+
+“Same market. Same broker. Different system. You’ll see the exact system in your audit.”
+(Use smaller, muted text.)
+
+This is your “live demo” proof near the opt‑in. 
+$100M Playbook Proof Checklist, Page 9
+,
+$100M Playbook Proof Checklist, Page 11
+
+C. Hero right (form & microcopy)
+Form title (above fields):
+“Tell me where to send your audit. Takes about 60 seconds.”
+
+Make the form 2‑step with a progress bar:
+Step label on top:
+Step 1 of 2: Contact info
+Step 2 of 2: Personalize your audit
+Step 1 fields:
+
+Full Name (required)
+Email (required)
+Mobile Phone (required)
+Your YouTube channel
+URL input + checkbox “I don’t have a YouTube channel yet”
+Button text on Step 1:
+
+“Continue – Personalize My Audit”
+
+Step 2 fields:
+
+“Roughly how much GCI did you earn in the last 12 months?” (dropdown with your existing brackets)
+“What GCI are you aiming for in the next 12 months?” (same style dropdown)
+Button text on Step 2:
+
+“Send Me My Free 16‑Point Audit”
+
+Trust + friction copy under the button (small, grey text):
+“No sales call required. You’ll get your written audit within 48 hours. If you want help fixing it, you can book a 15‑minute walkthrough after you see your results.”
+
+D. Tech / UX notes
+Ensure the hero video auto‑thumbnail is sharp and loads fast; page must load sub‑3 seconds on mobile.
+Keep only this single primary CTA above the fold (no extra buttons or links competing with the form). 
+$100M Leads, Page 141
