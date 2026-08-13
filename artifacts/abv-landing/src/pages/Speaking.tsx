@@ -126,24 +126,49 @@ export function Speaking() {
         html{scroll-behavior:smooth}
         ::selection{background:#3DC3FF;color:#1A1A1A}
         .spk-nav a:hover{color:#1A1A1A !important}
+
+        /* ── Tablet ── */
         @media(max-width:900px){
+          .spk-section{padding-left:24px !important;padding-right:24px !important}
           .spk-hero-grid{grid-template-columns:1fr !important;gap:32px !important}
           .spk-about-grid{grid-template-columns:1fr !important;gap:32px !important}
-          .spk-stats-grid{grid-template-columns:1fr 1fr !important}
-          .spk-talks-card{grid-template-columns:1fr !important}
+          .spk-stats-grid{grid-template-columns:1fr 1fr !important;gap:20px !important}
+          .spk-talks-card{grid-template-columns:1fr !important;gap:12px !important}
+          .spk-talk-num{font-size:40px !important}
           .spk-why-grid{grid-template-columns:1fr 1fr !important}
           .spk-form-grid{grid-template-columns:1fr !important}
           .spk-form-span2{grid-column:span 1 !important}
-          .spk-section{padding-left:20px !important;padding-right:20px !important}
-          h1.spk-h1{font-size:44px !important}
-          h2.spk-h2{font-size:34px !important}
-          h3.spk-h3{font-size:26px !important}
+          h1.spk-h1{font-size:48px !important}
+          h2.spk-h2{font-size:36px !important}
+          h3.spk-h3{font-size:24px !important}
+          .spk-stat-num{font-size:40px !important}
+          .spk-hero-photo{display:none !important}
+          .spk-about-photo{display:none !important}
         }
+
+        /* ── Mobile ── */
         @media(max-width:600px){
-          .spk-stats-grid{grid-template-columns:1fr !important}
+          .spk-section{padding-left:20px !important;padding-right:20px !important}
+          .spk-sec-pad{padding-top:56px !important;padding-bottom:56px !important}
+          .spk-hero-sec{padding-top:40px !important;padding-bottom:48px !important}
+          .spk-stats-grid{grid-template-columns:1fr 1fr !important;gap:16px !important}
           .spk-why-grid{grid-template-columns:1fr !important}
           .spk-why-span2{grid-column:span 1 !important}
-          .spk-nav-links{display:none}
+          /* Nav: hide links, keep CTA button */
+          .spk-nav-links{display:none !important}
+          .spk-nav-inner{padding:12px 20px !important}
+          h1.spk-h1{font-size:36px !important;line-height:1.08 !important}
+          h2.spk-h2{font-size:28px !important}
+          h3.spk-h3{font-size:20px !important}
+          .spk-stat-num{font-size:34px !important}
+          .spk-hero-desc{font-size:16px !important}
+          .spk-hero-cta-row{flex-direction:column !important}
+          .spk-hero-cta-row a{text-align:center !important}
+          .spk-talk-num{font-size:36px !important}
+          /* Sticky bar: stack text above button on very small screens */
+          .spk-sticky-bar{flex-direction:column !important;gap:10px !important;padding:12px 20px !important;text-align:center}
+          .spk-sticky-text{font-size:13px !important}
+          .spk-nav-cta{font-size:11px !important;padding:10px 18px !important}
         }
       `}</style>
 
@@ -151,20 +176,24 @@ export function Speaking() {
 
         {/* ── Sticky top nav ── */}
         <div className="spk-nav" style={{ position: 'sticky', top: 0, zIndex: 40, background: 'rgba(250,250,248,0.88)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(0,0,0,0.06)' }}>
-          <div style={{ maxWidth: '1120px', margin: '0 auto', padding: '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '24px' }}>
-            <a href="/" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '18px', letterSpacing: '-0.03em', textDecoration: 'none', color: '#1A1A1A' }}>Jared Chamberlain</a>
-            <div className="spk-nav-links" style={{ display: 'flex', alignItems: 'center', gap: '28px' }}>
-              <a href="#talks" style={{ fontSize: '14px', fontWeight: 500, color: '#6B6B6B', textDecoration: 'none' }}>Talks</a>
-              <a href="#reel" style={{ fontSize: '14px', fontWeight: 500, color: '#6B6B6B', textDecoration: 'none' }}>Demo reel</a>
-              <a href="#about" style={{ fontSize: '14px', fontWeight: 500, color: '#6B6B6B', textDecoration: 'none' }}>About</a>
-              <a href="#kit" style={{ fontSize: '14px', fontWeight: 500, color: '#6B6B6B', textDecoration: 'none' }}>Speaker kit</a>
-              <a href="#book" style={{ display: 'inline-block', background: '#1A1A1A', color: '#fff', borderRadius: '9999px', padding: '12px 24px', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.48px', textDecoration: 'none' }}>Check availability</a>
+          <div className="spk-nav-inner" style={{ maxWidth: '1120px', margin: '0 auto', padding: '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
+            <a href="/" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '18px', letterSpacing: '-0.03em', textDecoration: 'none', color: '#1A1A1A', flexShrink: 0 }}>Jared Chamberlain</a>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+              {/* Links hidden on mobile via CSS */}
+              <div className="spk-nav-links" style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
+                <a href="#talks" style={{ fontSize: '14px', fontWeight: 500, color: '#6B6B6B', textDecoration: 'none', whiteSpace: 'nowrap' }}>Talks</a>
+                <a href="#reel" style={{ fontSize: '14px', fontWeight: 500, color: '#6B6B6B', textDecoration: 'none', whiteSpace: 'nowrap' }}>Demo reel</a>
+                <a href="#about" style={{ fontSize: '14px', fontWeight: 500, color: '#6B6B6B', textDecoration: 'none', whiteSpace: 'nowrap' }}>About</a>
+                <a href="#kit" style={{ fontSize: '14px', fontWeight: 500, color: '#6B6B6B', textDecoration: 'none', whiteSpace: 'nowrap' }}>Speaker kit</a>
+              </div>
+              {/* CTA always visible */}
+              <a className="spk-nav-cta" href="#book" style={{ display: 'inline-block', background: '#1A1A1A', color: '#fff', borderRadius: '9999px', padding: '12px 24px', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.48px', textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0 }}>Check availability</a>
             </div>
           </div>
         </div>
 
         {/* ── 1. Hero ── */}
-        <section className="spk-section" style={{ background: '#FAFAF8', padding: '88px 32px 96px' }}>
+        <section className="spk-section spk-hero-sec" style={{ background: '#FAFAF8', padding: '88px 32px 96px' }}>
           <div className="spk-hero-grid" style={{ maxWidth: '1120px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '64px', alignItems: 'center' }}>
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(61,195,255,0.10)', color: '#3DC3FF', fontWeight: 500, fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.12em', padding: '6px 12px 6px 10px', borderRadius: '9999px' }}>
@@ -174,16 +203,16 @@ export function Speaking() {
               <h1 className="spk-h1" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '76px', letterSpacing: '-0.03em', lineHeight: 1.03, margin: '24px 0 0' }}>
                 Stop chasing leads. Start <span style={{ color: '#3DC3FF' }}>attracting</span> them.
               </h1>
-              <p style={{ fontSize: '20px', lineHeight: 1.5, color: '#6B6B6B', margin: '24px 0 0', maxWidth: '34em' }}>
+              <p className="spk-hero-desc" style={{ fontSize: '20px', lineHeight: 1.6, color: '#6B6B6B', margin: '20px 0 0', maxWidth: '34em' }}>
                 Jared Chamberlain teaches service-based entrepreneurs — especially real estate agents — how to build a YouTube system that attracts clients instead of chasing them. Real numbers, real systems, zero guru theatrics.
               </p>
-              <div style={{ display: 'flex', gap: '12px', marginTop: '36px', flexWrap: 'wrap' }}>
+              <div className="spk-hero-cta-row" style={{ display: 'flex', gap: '12px', marginTop: '32px', flexWrap: 'wrap' }}>
                 <a href="#book" style={{ background: '#1A1A1A', color: '#fff', borderRadius: '9999px', padding: '16px 32px', fontWeight: 600, fontSize: '16px', textDecoration: 'none' }}>Check Jared's availability →</a>
                 <a href="#reel" style={{ background: 'transparent', color: '#1A1A1A', border: '1.5px solid rgba(0,0,0,0.10)', borderRadius: '9999px', padding: '16px 32px', fontWeight: 600, fontSize: '16px', textDecoration: 'none' }}>Watch the demo reel</a>
               </div>
             </div>
-            {/* Hero photo placeholder — replace div with <img> when asset is ready */}
-            <div style={{ aspectRatio: '4/5', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.10)', backgroundImage: 'repeating-linear-gradient(135deg,#F5F4F0 0 10px,#EDECE7 10px 20px)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '24px' }}>
+            {/* Hero photo placeholder — hidden on mobile; replace div with <img> when asset is ready */}
+            <div className="spk-hero-photo" style={{ aspectRatio: '4/5', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.10)', backgroundImage: 'repeating-linear-gradient(135deg,#F5F4F0 0 10px,#EDECE7 10px 20px)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '24px' }}>
               <span style={{ fontFamily: "'Geist Mono',monospace", fontSize: '12px', lineHeight: 1.6, color: '#6B6B6B', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                 Studio photo:<br />Jared on camera<br /><span style={{ color: '#9B9B9B' }}>camera + lights in frame</span>
               </span>
@@ -192,23 +221,23 @@ export function Speaking() {
         </section>
 
         {/* ── 2. Stats row ── */}
-        <section className="spk-section" style={{ background: '#F5F4F0', padding: '80px 32px' }}>
+        <section className="spk-section spk-sec-pad" style={{ background: '#F5F4F0', padding: '80px 32px' }}>
           <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
             <div className="spk-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '32px' }}>
               <div>
-                <div style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '52px', letterSpacing: '-0.03em', lineHeight: 1 }}>$4,486,808</div>
+                <div className="spk-stat-num" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '52px', letterSpacing: '-0.03em', lineHeight: 1 }}>$4,486,808</div>
                 <div style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#6B6B6B', marginTop: '10px' }}>GCI generated from YouTube since 2021</div>
               </div>
               <div>
-                <div style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '52px', letterSpacing: '-0.03em', lineHeight: 1 }}>210</div>
+                <div className="spk-stat-num" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '52px', letterSpacing: '-0.03em', lineHeight: 1 }}>210</div>
                 <div style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#6B6B6B', marginTop: '10px' }}>Leads from one video, in two days</div>
               </div>
               <div>
-                <div style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '52px', letterSpacing: '-0.03em', lineHeight: 1 }}>36</div>
+                <div className="spk-stat-num" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '52px', letterSpacing: '-0.03em', lineHeight: 1 }}>36</div>
                 <div style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#6B6B6B', marginTop: '10px' }}>Warm appointments in January 2026 — "the month everyone calls slow"</div>
               </div>
               <div>
-                <div style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '52px', letterSpacing: '-0.03em', lineHeight: 1 }}>Weekly</div>
+                <div className="spk-stat-num" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '52px', letterSpacing: '-0.03em', lineHeight: 1 }}>Weekly</div>
                 <div style={{ fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#6B6B6B', marginTop: '10px' }}>Since June 2020 — never missed</div>
               </div>
             </div>
@@ -218,7 +247,7 @@ export function Speaking() {
         </section>
 
         {/* ── 3. Video ── */}
-        <section id="reel" className="spk-section" style={{ background: '#1A1A1A', padding: '96px 32px', color: '#fff' }}>
+        <section id="reel" className="spk-section spk-sec-pad" style={{ background: '#1A1A1A', padding: '96px 32px', color: '#fff' }}>
           <div style={{ maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
             <h2 className="spk-h2" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '56px', letterSpacing: '-0.025em', lineHeight: 1.08, margin: 0, color: '#fff' }}>
               Watch Jared <span style={{ color: '#3DC3FF' }}>teach</span>
@@ -233,7 +262,7 @@ export function Speaking() {
         </section>
 
         {/* ── 4. Signature talks ── */}
-        <section id="talks" className="spk-section" style={{ background: '#FAFAF8', padding: '96px 32px' }}>
+        <section id="talks" className="spk-section spk-sec-pad" style={{ background: '#FAFAF8', padding: '96px 32px' }}>
           <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
             <h2 className="spk-h2" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '56px', letterSpacing: '-0.025em', lineHeight: 1.08, margin: 0 }}>
               Signature <span style={{ color: '#3DC3FF' }}>talks</span>
@@ -243,7 +272,7 @@ export function Speaking() {
 
               {/* Talk 01 */}
               <div className="spk-talks-card" style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.06)', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', padding: '40px', display: 'grid', gridTemplateColumns: '96px 1fr', gap: '24px' }}>
-                <div style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '56px', letterSpacing: '-0.03em', lineHeight: 1, color: '#FF0033' }}>01</div>
+                <div className="spk-talk-num" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '56px', letterSpacing: '-0.03em', lineHeight: 1, color: '#FF0033' }}>01</div>
                 <div>
                   <h3 className="spk-h3" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '34px', letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0, maxWidth: '22em' }}>The 5 YouTube Mistakes Keeping You Invisible to Your Best Clients</h3>
                   <div style={{ display: 'inline-block', marginTop: '12px', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#3DC3FF' }}>Flagship keynote</div>
@@ -263,7 +292,7 @@ export function Speaking() {
 
               {/* Talk 02 */}
               <div className="spk-talks-card" style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.06)', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', padding: '40px', display: 'grid', gridTemplateColumns: '96px 1fr', gap: '24px' }}>
-                <div style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '56px', letterSpacing: '-0.03em', lineHeight: 1, color: '#FF0033' }}>02</div>
+                <div className="spk-talk-num" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '56px', letterSpacing: '-0.03em', lineHeight: 1, color: '#FF0033' }}>02</div>
                 <div>
                   <h3 className="spk-h3" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '34px', letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0, maxWidth: '22em' }}>Stop Chasing Leads. Start Attracting Them.</h3>
                   <p style={{ fontSize: '17px', lineHeight: 1.6, color: '#6B6B6B', margin: '16px 0 0', maxWidth: '44em' }}>The referral treadmill has a ceiling, and every service business owner feels it. This keynote reframes marketing around one idea: build an asset that attracts clients while you sleep instead of renting attention one post at a time. Jared shares the exact system he's run weekly since June 2020 — the one that kept producing leads even when a mountain-bike crash took him off the field entirely — and how any expert-led business can copy it.</p>
@@ -282,7 +311,7 @@ export function Speaking() {
 
               {/* Talk 03 */}
               <div className="spk-talks-card" style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.06)', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', padding: '40px', display: 'grid', gridTemplateColumns: '96px 1fr', gap: '24px' }}>
-                <div style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '56px', letterSpacing: '-0.03em', lineHeight: 1, color: '#FF0033' }}>03</div>
+                <div className="spk-talk-num" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '56px', letterSpacing: '-0.03em', lineHeight: 1, color: '#FF0033' }}>03</div>
                 <div>
                   <h3 className="spk-h3" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '34px', letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0, maxWidth: '22em' }}>AI Won't Save Your Content (But It Will Save Your Time)</h3>
                   <p style={{ fontSize: '17px', lineHeight: 1.6, color: '#6B6B6B', margin: '16px 0 0', maxWidth: '44em' }}>AI-generated "slop" is flooding every feed — and audiences can smell it. This session shows service professionals how to use AI for the work that doesn't need a heartbeat (research, thumbnails, repurposing) while keeping the one thing that attracts clients: a real human they feel like they already know. Jared teaches his ARC scripting method — Attention, Revelation, Connection — and the "I propose, you approve" rule that keeps AI as the co-pilot, never the pilot.</p>
@@ -301,7 +330,7 @@ export function Speaking() {
 
               {/* Talk 04 */}
               <div className="spk-talks-card" style={{ background: '#fff', border: '1px solid rgba(0,0,0,0.06)', borderRadius: '8px', boxShadow: '0 1px 3px rgba(0,0,0,0.04)', padding: '40px', display: 'grid', gridTemplateColumns: '96px 1fr', gap: '24px' }}>
-                <div style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '56px', letterSpacing: '-0.03em', lineHeight: 1, color: '#FF0033' }}>04</div>
+                <div className="spk-talk-num" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 900, fontSize: '56px', letterSpacing: '-0.03em', lineHeight: 1, color: '#FF0033' }}>04</div>
                 <div>
                   <h3 className="spk-h3" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '34px', letterSpacing: '-0.02em', lineHeight: 1.15, margin: 0, maxWidth: '22em' }}>The Channel That Runs Without You</h3>
                   <div style={{ display: 'inline-block', marginTop: '12px', fontSize: '12px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#3DC3FF' }}>For team leaders &amp; owners</div>
@@ -324,7 +353,7 @@ export function Speaking() {
         </section>
 
         {/* ── 5. Why planners book Jared ── */}
-        <section className="spk-section" style={{ background: '#F5F4F0', padding: '96px 32px' }}>
+        <section className="spk-section spk-sec-pad" style={{ background: '#F5F4F0', padding: '96px 32px' }}>
           <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
             <h2 className="spk-h2" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '56px', letterSpacing: '-0.025em', lineHeight: 1.08, margin: 0 }}>
               Why planners <span style={{ color: '#3DC3FF' }}>book</span> Jared
@@ -355,10 +384,10 @@ export function Speaking() {
         </section>
 
         {/* ── 6. About Jared ── */}
-        <section id="about" className="spk-section" style={{ background: '#FAFAF8', padding: '96px 32px' }}>
+        <section id="about" className="spk-section spk-sec-pad" style={{ background: '#FAFAF8', padding: '96px 32px' }}>
           <div className="spk-about-grid" style={{ maxWidth: '1120px', margin: '0 auto', display: 'grid', gridTemplateColumns: '0.85fr 1.15fr', gap: '64px', alignItems: 'center' }}>
-            {/* About photo placeholder — replace div with <img> when asset is ready */}
-            <div style={{ aspectRatio: '4/5', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.10)', backgroundImage: 'repeating-linear-gradient(135deg,#F5F4F0 0 10px,#EDECE7 10px 20px)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '24px' }}>
+            {/* About photo placeholder — hidden on mobile; replace div with <img> when asset is ready */}
+            <div className="spk-about-photo" style={{ aspectRatio: '4/5', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.10)', backgroundImage: 'repeating-linear-gradient(135deg,#F5F4F0 0 10px,#EDECE7 10px 20px)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '24px' }}>
               <span style={{ fontFamily: "'Geist Mono',monospace", fontSize: '12px', lineHeight: 1.6, color: '#6B6B6B', textTransform: 'uppercase', letterSpacing: '0.08em' }}>candid stage or<br />on-camera shot</span>
             </div>
             <div>
@@ -378,7 +407,7 @@ export function Speaking() {
         </section>
 
         {/* ── 7. Speaker kit downloads ── */}
-        <section id="kit" className="spk-section" style={{ background: '#1A1A1A', padding: '96px 32px', color: '#fff' }}>
+        <section id="kit" className="spk-section spk-sec-pad" style={{ background: '#1A1A1A', padding: '96px 32px', color: '#fff' }}>
           <div style={{ maxWidth: '1120px', margin: '0 auto' }}>
             <h2 className="spk-h2" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '56px', letterSpacing: '-0.025em', lineHeight: 1.08, margin: 0, color: '#fff' }}>
               Everything you need to <span style={{ color: '#3DC3FF' }}>book</span> Jared
@@ -394,7 +423,7 @@ export function Speaking() {
         </section>
 
         {/* ── 8. FAQ ── */}
-        <section className="spk-section" style={{ background: '#FAFAF8', padding: '96px 32px' }}>
+        <section className="spk-section spk-sec-pad" style={{ background: '#FAFAF8', padding: '96px 32px' }}>
           <div style={{ maxWidth: '900px', margin: '0 auto' }}>
             <h2 className="spk-h2" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '56px', letterSpacing: '-0.025em', lineHeight: 1.08, margin: 0 }}>
               Planner <span style={{ color: '#3DC3FF' }}>questions</span>
@@ -418,7 +447,7 @@ export function Speaking() {
         </section>
 
         {/* ── 9. Booking form ── */}
-        <section id="book" className="spk-section" style={{ background: '#1A1A1A', padding: '96px 32px', color: '#fff' }}>
+        <section id="book" className="spk-section spk-sec-pad" style={{ background: '#1A1A1A', padding: '96px 32px', color: '#fff' }}>
           <div style={{ maxWidth: '820px', margin: '0 auto' }}>
 
             {submitted ? (
@@ -518,9 +547,9 @@ export function Speaking() {
         </section>
 
         {/* ── Sticky bottom CTA bar ── */}
-        <div style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 50, background: '#1A1A1A', color: '#fff', padding: '16px 32px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '24px', boxShadow: '0 -8px 30px rgba(0,0,0,0.12)' }}>
-          <span style={{ fontSize: '16px', fontWeight: 500, color: '#9B9B9B' }}>Planning an event? Dates go fast in Q1 and Q4.</span>
-          <a href="#book" style={{ background: '#fff', color: '#1A1A1A', borderRadius: '9999px', padding: '12px 24px', fontWeight: 600, fontSize: '15px', textDecoration: 'none' }}>Check Jared's availability →</a>
+        <div className="spk-sticky-bar" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 50, background: '#1A1A1A', color: '#fff', padding: '14px 32px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', boxShadow: '0 -8px 30px rgba(0,0,0,0.12)' }}>
+          <span className="spk-sticky-text" style={{ fontSize: '15px', fontWeight: 500, color: '#9B9B9B' }}>Planning an event? Dates go fast in Q1 and Q4.</span>
+          <a href="#book" style={{ background: '#fff', color: '#1A1A1A', borderRadius: '9999px', padding: '11px 22px', fontWeight: 600, fontSize: '14px', textDecoration: 'none', whiteSpace: 'nowrap', flexShrink: 0 }}>Check Jared's availability →</a>
         </div>
 
       </div>
