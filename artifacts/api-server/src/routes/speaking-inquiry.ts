@@ -1,19 +1,19 @@
 import { Router } from "express";
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import { logger } from "../lib/logger.js";
 
 const router = Router();
 
 function buildEmailHtml(body: Record<string, string>): string {
-  const rows = [
+  const rows: [string, string][] = [
     ["Name", body.name],
     ["Email", body.email],
     ["Organization / Event", body.organization],
     ["Event Date", body.eventDate || "—"],
-    ["Location + Format", body.locationFormat],
+    ["Location + Format", body.locationFormat || "—"],
     ["Audience", body.audience || "—"],
-    ["Engagement Type", body.engagementType],
-    ["Budget Range", body.budgetRange],
+    ["Engagement Type", body.engagementType || "—"],
+    ["Budget Range", body.budgetRange || "—"],
     ["About the Event", body.eventDetails || "—"],
   ];
 
@@ -25,7 +25,7 @@ function buildEmailHtml(body: Record<string, string>): string {
                    text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;
                    vertical-align:top;border-bottom:1px solid #F0EFEB">${label}</td>
         <td style="padding:10px 16px;color:#1A1A1A;font-size:15px;
-                   vertical-align:top;border-bottom:1px solid #F0EFEB">${value ?? "—"}</td>
+                   vertical-align:top;border-bottom:1px solid #F0EFEB">${value}</td>
       </tr>`
     )
     .join("");
@@ -69,24 +69,14 @@ router.post("/public/speaking-inquiry", async (req, res) => {
     return;
   }
 
-  const smtpHost = process.env.SMTP_HOST;
-  const smtpPort = parseInt(process.env.SMTP_PORT ?? "587", 10);
-  const smtpUser = process.env.SMTP_USER;
-  const smtpPass = process.env.SMTP_PASS;
-
-  if (!smtpHost || !smtpUser || !smtpPass) {
-    logger.error("SMTP credentials not configured");
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    logger.error("RESEND_API_KEY not set");
     res.status(500).json({ error: "Email service not configured." });
     return;
   }
 
-  const transporter = nodemailer.createTransport({
-    host: smtpHost,
-    port: smtpPort,
-    secure: smtpPort === 465,
-    auth: { user: smtpUser, pass: smtpPass },
-  });
-
+  const resend = new Resend(apiKey);
   const body = {
     name, email, organization,
     eventDate: eventDate ?? "",
@@ -97,31 +87,32 @@ router.post("/public/speaking-inquiry", async (req, res) => {
     eventDetails: eventDetails ?? "",
   };
 
-  try {
-    await transporter.sendMail({
-      from: `"Attraction by Video" <${smtpUser}>`,
-      to: "speaking@attractionbyvideo.com",
-      replyTo: email,
-      subject: `Speaking inquiry — ${organization} (${name})`,
-      html: buildEmailHtml(body),
-      text: [
-        `New speaking inquiry from ${name} <${email}>`,
-        `Organization: ${organization}`,
-        `Event date: ${eventDate || "—"}`,
-        `Location/format: ${locationFormat}`,
-        `Audience: ${audience || "—"}`,
-        `Engagement type: ${engagementType}`,
-        `Budget: ${budgetRange}`,
-        `About: ${eventDetails || "—"}`,
-      ].join("\n"),
-    });
+  const { error } = await resend.emails.send({
+    from: "Attraction by Video <noreply@attractionbyvideo.com>",
+    to: "speaking@attractionbyvideo.com",
+    replyTo: email,
+    subject: `Speaking inquiry — ${organization} (${name})`,
+    html: buildEmailHtml(body),
+    text: [
+      `New speaking inquiry from ${name} <${email}>`,
+      `Organization: ${organization}`,
+      `Event date: ${eventDate || "—"}`,
+      `Location/format: ${locationFormat || "—"}`,
+      `Audience: ${audience || "—"}`,
+      `Engagement type: ${engagementType || "—"}`,
+      `Budget: ${budgetRange || "—"}`,
+      `About: ${eventDetails || "—"}`,
+    ].join("\n"),
+  });
 
-    logger.info({ email, organization }, "Speaking inquiry email sent");
-    res.json({ ok: true });
-  } catch (err) {
-    logger.error({ err }, "Failed to send speaking inquiry email");
+  if (error) {
+    logger.error({ error }, "Resend failed to send speaking inquiry email");
     res.status(500).json({ error: "Failed to send email. Please try again." });
+    return;
   }
+
+  logger.info({ email, organization }, "Speaking inquiry email sent via Resend");
+  res.json({ ok: true });
 });
 
 export default router;
