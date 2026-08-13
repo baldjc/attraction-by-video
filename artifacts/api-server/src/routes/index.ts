@@ -4,6 +4,7 @@ import siteConfigRouter from "./site-config";
 import storageRouter from "./storage";
 import videoConfigRouter from "./video-config";
 import channelLookupRouter from "./channel-lookup";
+import speakingInquiryRouter from "./speaking-inquiry";
 
 const router: IRouter = Router();
 
@@ -12,5 +13,6 @@ router.use(siteConfigRouter);
 router.use(storageRouter);
 router.use(videoConfigRouter);
 router.use(channelLookupRouter);
+router.use(speakingInquiryRouter);
 
 export default router;

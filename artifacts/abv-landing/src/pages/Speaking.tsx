@@ -60,7 +60,7 @@ export function Speaking() {
     setError('');
     try {
       const res = await fetch(
-        'https://services.leadconnectorhq.com/hooks/vEIiKAjpBkCDrabeDre7/webhook-trigger/speaking-inquiry',
+        `${import.meta.env.BASE_URL}api/public/speaking-inquiry`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -68,13 +68,12 @@ export function Speaking() {
             name: formData.name,
             email: formData.email,
             organization: formData.organization,
-            event_date: formData.eventDate,
-            location_format: formData.locationFormat,
+            eventDate: formData.eventDate,
+            locationFormat: formData.locationFormat,
             audience: formData.audience,
-            engagement_type: formData.engagementType,
-            budget_range: formData.budgetRange,
-            event_details: formData.eventDetails,
-            tags: ['speaking-inquiry'],
+            engagementType: formData.engagementType,
+            budgetRange: formData.budgetRange,
+            eventDetails: formData.eventDetails,
           }),
         }
       );
