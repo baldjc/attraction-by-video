@@ -244,9 +244,8 @@ export function Advisors() {
           <div className="adv-video">
             <iframe
               key={videoAttempt}
-              src="https://iframe.mediadelivery.net/embed/712748/ad0a0e97-bd9e-4ff5-a107-a3d1d8e1de50?autoplay=true&muted=false&preload=true"
+              src={`https://iframe.mediadelivery.net/embed/712748/ad0a0e97-bd9e-4ff5-a107-a3d1d8e1de50?autoplay=true&muted=${videoAttempt === 0 ? "true" : "false"}&preload=true`}
               title="The Advisor Attraction Intensive: what the day is and who it is for"
-              loading="lazy"
               allow="autoplay;accelerometer;gyroscope;encrypted-media;picture-in-picture;"
               allowFullScreen
             />
