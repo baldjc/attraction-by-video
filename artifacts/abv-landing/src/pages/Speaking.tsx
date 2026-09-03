@@ -211,11 +211,13 @@ export function Speaking() {
                 <a href="#reel" style={{ background: 'transparent', color: '#1A1A1A', border: '1.5px solid rgba(0,0,0,0.10)', borderRadius: '9999px', padding: '16px 32px', fontWeight: 600, fontSize: '16px', textDecoration: 'none' }}>Watch the demo reel</a>
               </div>
             </div>
-            {/* Hero photo placeholder — hidden on mobile; replace div with <img> when asset is ready */}
-            <div className="spk-hero-photo" style={{ aspectRatio: '4/5', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.10)', backgroundImage: 'repeating-linear-gradient(135deg,#F5F4F0 0 10px,#EDECE7 10px 20px)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '24px' }}>
-              <span style={{ fontFamily: "'Geist Mono',monospace", fontSize: '12px', lineHeight: 1.6, color: '#6B6B6B', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                Studio photo:<br />Jared on camera<br /><span style={{ color: '#9B9B9B' }}>camera + lights in frame</span>
-              </span>
+            {/* Hero studio photo */}
+            <div className="spk-hero-photo" style={{ aspectRatio: '4/5', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.10)', overflow: 'hidden', background: '#F5F4F0' }}>
+              <img
+                src="/images/jared-speaking-studio.jpg"
+                alt="Jared Chamberlain speaking on camera in his studio"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center', display: 'block' }}
+              />
             </div>
           </div>
         </section>
