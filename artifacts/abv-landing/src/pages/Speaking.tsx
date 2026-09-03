@@ -393,9 +393,13 @@ export function Speaking() {
         {/* ── 6. About Jared ── */}
         <section id="about" className="spk-section spk-sec-pad" style={{ background: '#FAFAF8', padding: '96px 32px' }}>
           <div className="spk-about-grid" style={{ maxWidth: '1120px', margin: '0 auto', display: 'grid', gridTemplateColumns: '0.85fr 1.15fr', gap: '64px', alignItems: 'center' }}>
-            {/* About photo placeholder — hidden on mobile; replace div with <img> when asset is ready */}
-            <div className="spk-about-photo" style={{ aspectRatio: '4/5', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.10)', backgroundImage: 'repeating-linear-gradient(135deg,#F5F4F0 0 10px,#EDECE7 10px 20px)', display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '24px' }}>
-              <span style={{ fontFamily: "'Geist Mono',monospace", fontSize: '12px', lineHeight: 1.6, color: '#6B6B6B', textTransform: 'uppercase', letterSpacing: '0.08em' }}>candid stage or<br />on-camera shot</span>
+            {/* About Jared portrait — hidden on mobile to keep the section compact */}
+            <div className="spk-about-photo" style={{ aspectRatio: '4/5', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.10)', overflow: 'hidden', background: '#F5F4F0' }}>
+              <img
+                src="/images/jared-speaking-about.jpeg"
+                alt="Jared Chamberlain smiling with his arms crossed in his studio"
+                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center', display: 'block' }}
+              />
             </div>
             <div>
               <h2 className="spk-h2" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '56px', letterSpacing: '-0.025em', lineHeight: 1.08, margin: 0 }}>
