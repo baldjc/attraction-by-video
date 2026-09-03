@@ -13,7 +13,7 @@ export function AboutJared() {
           <div className="order-2 md:order-1">
             <div style={{ borderRadius: '24px', overflow: 'hidden', boxShadow: 'var(--shadow-md)' }}>
               <img
-                src="/images/jared-headshot.png"
+                src="/images/jared-speaking-about.jpeg"
                 alt="Jared Chamberlain"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', aspectRatio: '3/4' }}
               />
