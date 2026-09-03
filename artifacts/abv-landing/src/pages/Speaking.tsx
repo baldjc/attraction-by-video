@@ -252,7 +252,7 @@ export function Speaking() {
         <section id="reel" className="spk-section spk-sec-pad" style={{ background: '#1A1A1A', padding: '96px 32px', color: '#fff' }}>
           <div style={{ maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
             <h2 className="spk-h2" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '56px', letterSpacing: '-0.025em', lineHeight: 1.08, margin: 0, color: '#fff' }}>
-              Watch Jared <span style={{ color: '#3DC3FF' }}>teach</span>
+              How we can Partner With <span style={{ color: '#3DC3FF' }}>YOU</span>
             </h2>
             {/* Bunny Stream video — autoplay requested; browsers may require visitor interaction before allowing audio */}
             <div style={{ marginTop: '40px', aspectRatio: '16/9', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.14)', overflow: 'hidden', background: '#1E1E1E' }}>
