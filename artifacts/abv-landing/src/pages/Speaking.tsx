@@ -254,10 +254,15 @@ export function Speaking() {
             <h2 className="spk-h2" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '56px', letterSpacing: '-0.025em', lineHeight: 1.08, margin: 0, color: '#fff' }}>
               Watch Jared <span style={{ color: '#3DC3FF' }}>teach</span>
             </h2>
-            {/* Video placeholder — replace with Bunny Stream iframe when library 712748 video ID is confirmed */}
-            <div style={{ marginTop: '40px', aspectRatio: '16/9', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.14)', backgroundImage: 'repeating-linear-gradient(135deg,#232323 0 10px,#1E1E1E 10px 20px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
-              <div style={{ width: '64px', height: '64px', borderRadius: '9999px', border: '1.5px solid rgba(255,255,255,0.4)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '20px' }}>▶</div>
-              <span style={{ fontFamily: "'Geist Mono',monospace", fontSize: '12px', color: '#9B9B9B', textTransform: 'uppercase', letterSpacing: '0.08em' }}>studio video — Bunny Stream embed · library 712748</span>
+            {/* Bunny Stream video — autoplay requested; browsers may require visitor interaction before allowing audio */}
+            <div style={{ marginTop: '40px', aspectRatio: '16/9', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.14)', overflow: 'hidden', background: '#1E1E1E' }}>
+              <iframe
+                src="https://player.mediadelivery.net/play/712748/18d9498e-2e56-4d32-a6e2-beaf0cb54533?autoplay=true&muted=false"
+                title="Jared Chamberlain teaching about YouTube client attraction"
+                loading="lazy"
+                allow="autoplay; fullscreen; picture-in-picture"
+                style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
+              />
             </div>
             <p style={{ fontSize: '18px', color: '#9B9B9B', margin: '24px 0 0' }}>90 seconds: what your audience walks away with.</p>
           </div>
