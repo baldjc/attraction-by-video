@@ -269,7 +269,7 @@ export function Advisors() {
           </div>
           <p className="adv-caption">Watch this first. It is about three minutes and it covers what the day is and who it is for.</p>
           <button className="adv-primary" type="button" onClick={scrollToRegister}>
-            Hold my spot: $500 CAD + tax
+            HOLD MY SPOT
           </button>
         </section>
 
