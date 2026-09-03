@@ -352,7 +352,7 @@ export function Advisors() {
       </main>
       <Footer />
       <div className={`adv-sticky${formVisible ? " adv-sticky-hidden" : ""}`}>
-        <button type="button" onClick={scrollToRegister}>Hold my spot: $500 + tax</button>
+        <button type="button" onClick={scrollToRegister}>HOLD MY SPOT</button>
       </div>
     </div>
   );
