@@ -214,8 +214,8 @@ export function Speaking() {
             {/* Hero studio photo */}
             <div className="spk-hero-photo" style={{ aspectRatio: '4/5', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.10)', overflow: 'hidden', background: '#F5F4F0' }}>
               <img
-                src="/images/jared-speaking-studio.jpg"
-                alt="Jared Chamberlain speaking on camera in his studio"
+                src="/images/jared-speaking-about.jpeg"
+                alt="Jared Chamberlain smiling with his arms crossed in his studio"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center', display: 'block' }}
               />
             </div>
@@ -396,8 +396,8 @@ export function Speaking() {
             {/* About Jared portrait — hidden on mobile to keep the section compact */}
             <div className="spk-about-photo" style={{ aspectRatio: '4/5', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.10)', overflow: 'hidden', background: '#F5F4F0' }}>
               <img
-                src="/images/jared-speaking-about.jpeg"
-                alt="Jared Chamberlain smiling with his arms crossed in his studio"
+                src="/images/jared-speaking-studio.jpg"
+                alt="Jared Chamberlain speaking on camera in his studio"
                 style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center center', display: 'block' }}
               />
             </div>
