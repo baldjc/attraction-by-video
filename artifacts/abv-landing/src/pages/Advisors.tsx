@@ -113,6 +113,8 @@ export function Advisors() {
   const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
+  const [videoAttempt, setVideoAttempt] = useState(0);
+  const [showSoundPrompt, setShowSoundPrompt] = useState(true);
   const [formVisible, setFormVisible] = useState(false);
   const registerRef = useRef<HTMLElement>(null);
   const inputRefs = useRef<Partial<Record<FieldName, HTMLInputElement | null>>>({});
@@ -241,12 +243,29 @@ export function Advisors() {
           <p className="adv-subhead">{META_DESCRIPTION}</p>
           <div className="adv-video">
             <iframe
-              src="https://iframe.mediadelivery.net/embed/712748/ad0a0e97-bd9e-4ff5-a107-a3d1d8e1de50?autoplay=false&preload=true"
+              key={videoAttempt}
+              src="https://iframe.mediadelivery.net/embed/712748/ad0a0e97-bd9e-4ff5-a107-a3d1d8e1de50?autoplay=true&muted=false&preload=true"
               title="The Advisor Attraction Intensive: what the day is and who it is for"
               loading="lazy"
-              allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;"
+              allow="autoplay;accelerometer;gyroscope;encrypted-media;picture-in-picture;"
               allowFullScreen
             />
+            {showSoundPrompt && (
+              <button
+                className="adv-sound-prompt"
+                type="button"
+                aria-label="Turn on video sound"
+                onClick={() => {
+                  setVideoAttempt((attempt) => attempt + 1);
+                  setShowSoundPrompt(false);
+                }}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11 5 6.8 8.5H3v7h3.8L11 19V5Zm4.2 3.1a5.5 5.5 0 0 1 0 7.8M17.8 5.5a9 9 0 0 1 0 13" />
+                </svg>
+                <span>Turn on sound</span>
+              </button>
+            )}
           </div>
           <p className="adv-caption">Watch this first. It is about three minutes and it covers what the day is and who it is for.</p>
           <button className="adv-primary" type="button" onClick={scrollToRegister}>
