@@ -11,6 +11,7 @@ import { WebinarRegistration } from "./pages/WebinarRegistration";
 import { WebinarThankYou } from "./pages/WebinarThankYou";
 import { DiscoveryCall } from "./pages/DiscoveryCall";
 import { Speaking } from "./pages/Speaking";
+import { Advisors, AdvisorsConfirmed } from "./pages/Advisors";
 import { VideoPlayer } from "./components/VideoPlayer";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
@@ -85,6 +86,8 @@ function Router() {
       <Route path="/webinar-thank-you" component={WebinarThankYou} />
       <Route path="/discovery-call" component={DiscoveryCall} />
       <Route path="/speaking" component={Speaking} />
+      <Route path="/advisors/confirmed" component={AdvisorsConfirmed} />
+      <Route path="/advisors" component={Advisors} />
       <Route path="/admin/video" component={AdminVideo} />
       <Route component={NotFound} />
     </Switch>

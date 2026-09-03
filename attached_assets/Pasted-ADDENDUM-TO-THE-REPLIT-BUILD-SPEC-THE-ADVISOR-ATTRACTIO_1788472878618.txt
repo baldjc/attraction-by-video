@@ -1,0 +1,71 @@
+ADDENDUM TO THE REPLIT BUILD SPEC: THE ADVISOR ATTRACTION INTENSIVE
+Paste this directly under the design spec, in the same Replit message. Where this addendum and the spec disagree, this addendum wins.
+
+========================================================
+
+## A. Section 12 (Payment flow) is replaced in full by this
+
+There is no /api/register route, no database, no Stripe secret key, no Checkout Session creation and no email sending in this codebase. Payment runs on an existing Stripe Payment Link with automatic tax already turned on, and the CRM (GoHighLevel) receives the registration and handles every email. The page is a static form plus one redirect.
+
+Constants at the top of the /advisors page file:
+
+STRIPE_PAYMENT_LINK = "https://buy.stripe.com/8x228r6y76c7cWJ6n10Ny0x"
+GHL_WEBHOOK_URL = process.env.NEXT_PUBLIC_GHL_ADVISOR_WEBHOOK (may be empty on first deploy)
+
+Submit behaviour:
+
+1. Run the client side validation from section 9. On failure, focus the first invalid field and stop.
+2. Enter the loading state from section 9 (label Holding your spot..., disabled, aria-busy).
+3. Normalise phone to +1XXXXXXXXXX (strip everything except digits, drop a leading 1 if 11 digits, then prefix +1). Lowercase and trim the email.
+4. Read utm_source and utm_campaign from the query string. Default utmSource to "other" and utmCampaign to "advisor-intensive-sep2026".
+5. If GHL_WEBHOOK_URL is non-empty, POST JSON to it with Content-Type application/json, keepalive: true, and a 4 second AbortController timeout. Body keys, exactly these names:
+   firstName, lastName, email, phone, channelUrl, utmSource, utmCampaign, page ("/advisors"), event ("advisor-intensive-sep2026")
+   The optional URL field is named channelUrl everywhere (form name attribute, state, and payload). Do not use youtubeUrl; the CRM mapping expects channelUrl.
+6. Store the email in sessionStorage under advisorIntensiveEmail.
+7. Whether the POST succeeds, fails, or times out, redirect the browser to:
+   STRIPE_PAYMENT_LINK + "?prefilled_email=" + encodeURIComponent(email) + "&client_reference_id=" + encodeURIComponent(email)
+   On failure or timeout, console.error the reason first. Never block the redirect and never show the visitor an error about the webhook. The loading state stays on until the redirect.
+
+Stripe already redirects to /advisors/confirmed after payment; nothing to configure here. There is no cancel_url with a Payment Link; Stripe's own back control returns the visitor to the page.
+
+Do not add the Stripe Buy Button or any Stripe script to the page.
+
+## B. Section 2 (Type): reuse the site's existing font setup
+
+The site already loads Cabinet Grotesk and Satoshi. Reuse that loader rather than adding a second next/font/local setup. Only self-host if the existing setup is missing a weight this page needs (800 and 900 for Cabinet Grotesk, 500 for Satoshi).
+
+## C. Dash cleanup in the spec's own strings
+
+The design spec contains a few em dashes and an en dash inside string values. Do not carry them into the code. Use these exact strings instead:
+
+- Page title: The Advisor Attraction Intensive | Attraction by Video
+- Video iframe title: The Advisor Attraction Intensive: what the day is and who it is for
+- The card headings "01 · The five mistakes" and "02 · Build your system": the middle dot is a layout separator in the spec, not text. Render the crimson index number as its own element and the title as its own element. No dot character in the DOM.
+- Any date or time range uses the word "to", never a dash.
+
+## D. Meta additions
+
+- /advisors is indexable. /advisors/confirmed gets robots noindex, nofollow.
+- Canonical URL for /advisors: https://attractionbyvideo.com/advisors
+- OG title and description: same as the page title and meta description. For the OG image, if the site already has an OG image route or a default OG image, reuse it for now and flag it; do not spend build time on the custom 1200 by 630 card in this pass.
+- If the site has an analytics conversion helper, fire advisor_intensive_purchase once on mount of /advisors/confirmed. Do not add a new analytics library.
+
+## E. Sticky bar wording
+
+Section 11 says "Hold my spot: $500 + tax" and the hero CTA says "Hold my spot: $500 CAD + tax". Both are correct as written; the shorter one is deliberate so it fits a phone width. Do not change either.
+
+## F. Section 16 additions
+
+- Do not add a Stripe script, a database, an API route, an email library, or a Stripe secret to this codebase.
+- Do not rename channelUrl.
+- Run the existing lint and build before finishing. Report anything that fails and list every place you deviated from the artboards and why.
+
+========================================================
+
+AFTER REPLIT FINISHES (Jared's checklist)
+
+1. Add NEXT_PUBLIC_GHL_ADVISOR_WEBHOOK to the Replit secrets once the GHL registration workflow exists, then redeploy. Until then the page skips the CRM call and still sends people to Stripe.
+2. On a phone: play the video, submit the form with a test email, confirm you land on Stripe checkout with the email already filled in and tax showing for your province.
+3. Once the webhook is in: confirm the GHL contact, tags and opportunity appear within a minute of a test submit.
+4. Pay once with your own card, confirm the paid tag and the confirmation email, then refund it in Stripe.
+5. Send your dad the live link and ask him to point or retire the Hercules draft.

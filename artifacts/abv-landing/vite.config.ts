@@ -23,6 +23,11 @@ const basePath = process.env.BASE_PATH ?? "/";
 
 export default defineConfig({
   base: basePath,
+  define: {
+    "import.meta.env.NEXT_PUBLIC_GHL_ADVISOR_WEBHOOK": JSON.stringify(
+      process.env.NEXT_PUBLIC_GHL_ADVISOR_WEBHOOK ?? "",
+    ),
+  },
   plugins: [
     react(),
     tailwindcss(),

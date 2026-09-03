@@ -1,0 +1,203 @@
+# The Advisor Attraction Intensive — Replit Build Spec
+Paste this whole file into Replit Agent. Build exactly what is here. Do not add sections, nav, testimonials, FAQ, icons, stock imagery, or gradients.
+Two routes:
+- `/advisors` — registration landing page
+- `/advisors/confirmed` — confirmation page
+Design reference artboards: `Advisor Attraction Intensive.dc.html` (1A desktop page, 1B mobile page, 1C desktop confirmation, 1D mobile confirmation).
+---
+## 1. Design tokens
+Add to global CSS as CSS variables. Never use a value not in this table.
+| Token | Value | Use |
+|---|---|---|
+| `--bg` | `#FAFAF8` | Canvas / page background |
+| `--bg-warm` | `#F5F4F0` | Alternate section band |
+| `--surface` | `#FFFFFF` | Cards, inputs |
+| `--ink` | `#1A1A1A` | Headlines, dark section, primary buttons |
+| `--text-muted` | `#6B6B6B` | Secondary body, tile labels |
+| `--text-dim` | `#9B9B9B` | Captions, copyright, placeholders |
+| `--border` | `rgba(0,0,0,0.06)` | Card hairlines |
+| `--border-strong` | `rgba(0,0,0,0.10)` | Visible dividers, input borders |
+| `--azure` | `#3DC3FF` | ONE headline word + eyebrow pill dot only |
+| `--azure-tint` | `rgba(61,195,255,0.10)` | Eyebrow pill background |
+| `--crimson` | `#FF0033` | Card index numbers `01` / `02` only |
+Radii: cards and photo `16px` · video desktop `16px`, mobile `12px` · inputs `8px` · all CTA buttons and eyebrow pills `9999px`.
+Shadows:
+- `sm` `0 1px 3px rgba(0,0,0,0.04)` — default card
+- `md` `0 8px 30px rgba(0,0,0,0.06)` — portrait
+- `lg` `0 20px 60px rgba(0,0,0,0.08)` — video player
+Motion: 200ms ease on `background-color / border-color / color`. Buttons `active: scale(0.98)`. Nothing else animates.
+## 2. Type
+Both fonts are free from Fontshare. Self-host with `next/font/local` (download `.woff2` from fontshare.com) rather than the CDN.
+- **Cabinet Grotesk** — display only. Weights 700 / 800 / 900.
+- **Satoshi** — body and UI. Weights 400 / 500 / 700.
+| Role | Font | Desktop | Mobile |
+|---|---|---|---|
+| H1 | Cabinet Grotesk 900, tracking `-0.03em`, lh `1.04` | 76px | 42px |
+| H2 | Cabinet Grotesk 800, tracking `-0.025em`, lh `1.08` | 48px | 32–34px |
+| Card title | Cabinet Grotesk 700, tracking `-0.02em` | 26px | 22px |
+| Index number | Cabinet Grotesk 700, crimson | 32px | 26px |
+| Tile value | Cabinet Grotesk 800, tracking `-0.025em` | 26px | 20px |
+| Stat value | Cabinet Grotesk 800, tracking `-0.03em` | 30px | 26px |
+| Subhead | Satoshi 400, lh 1.6, muted | 19px | 17px |
+| Body | Satoshi 400, lh 1.65, muted | 16–18px | 15–17px |
+| Uppercase label | Satoshi 600, tracking `0.12em`, uppercase, muted | 11px | 10px |
+| Caption | Satoshi 400, muted | 14px | 13px |
+| Form label | Satoshi 500, white | 13px | 13px |
+| Input text | Satoshi 400 | 16px | 16px (never lower — iOS zoom) |
+Headlines are sentence case. `UPPERCASE TRACKED` only on eyebrows and small labels.
+## 3. Layout
+- Max content width: 1200px on the details strip, 1120px on sections 3 and 4, 560px on the form, 960px on the video, 640px on the subhead.
+- Section padding: desktop `112px 60px` (hero `104px 60px 112px`, details strip `72px 60px`, footer `72px 60px`); mobile `64px 24px` (hero `56px 24px 96px`, details strip `56px 24px`, footer `56px 24px`).
+- Card internal padding: desktop 36px (details tiles 28px); mobile 24px (details tiles 20px).
+- Use flex/grid with `gap`, never margins between siblings.
+- No breakpoint gymnastics: single breakpoint at `768px`. Below it everything is one column except the details tiles and the stat row, which are 2×2.
+Background rhythm, top to bottom:
+1. Hero — `--bg`
+2. Details strip — `--bg-warm`
+3. What the four hours cover — `--bg`
+4. Who is teaching — `--bg-warm`
+5. Registration form — `--ink`
+6. Footer — `--bg`
+Only two background colours plus ink. Do not introduce a third.
+## 4. Colour discipline
+The whole page contains exactly **one** azure word: `clients` in the H1. Plus the azure dot inside the eyebrow pill and the azure `by` in the footer wordmark. Crimson appears only as `01` and `02`. No other accent colour anywhere.
+---
+## 5. Section 1 — Hero (`--bg`, centred, single column)
+Order: eyebrow pill → small caps line → H1 → subhead → video → caption → CTA.
+**Eyebrow pill**: inline-flex, `--azure-tint` background, 6px `--azure` dot before the text, Satoshi 500, 12px, uppercase, tracking `0.12em`, padding `6px 12px 6px 10px`, pill radius.
+> THE ADVISOR ATTRACTION INTENSIVE
+**Small caps line** (Satoshi 600, 13px, uppercase, tracking `0.09em`, muted, 18px below the pill):
+> For financial and insurance advisors
+**H1** (max-width 960px, `text-wrap: balance`):
+> Build a YouTube channel that brings you **clients**.
+`clients` wrapped in a span coloured `--azure`. The period stays ink.
+**Subhead** (max-width 640px):
+> A four hour live training on Zoom with Jared Chamberlain, in partnership with Jim Chamberlain and Experior Financial Group.
+**Video** — Bunny Stream embed, 16:9, max-width 960px, radius 16px, `overflow: hidden`, shadow `lg`, background `#111111` behind the iframe.
+```html
+<div class="video-frame">
+  <iframe
+    src="https://iframe.mediadelivery.net/embed/712748/ad0a0e97-bd9e-4ff5-a107-a3d1d8e1de50?autoplay=false&preload=true"
+    loading="lazy"
+    allow="accelerometer;gyroscope;encrypted-media;picture-in-picture;"
+    allowfullscreen>
+  </iframe>
+</div>
+```
+`.video-frame { aspect-ratio: 16/9; }` and the iframe at `width:100%; height:100%; border:0; display:block`. Do not autoplay. Do not mute-autoplay-loop. Library `712748`, video `ad0a0e97-bd9e-4ff5-a107-a3d1d8e1de50`.
+**Caption** (max-width 520px, centred, 20px under the video):
+> Watch this first. It is about three minutes and it covers what the day is and who it is for.
+**Primary CTA** — pill, `--ink` background, white text, Satoshi 600, 16px, padding `16px 32px`; full width on mobile. Hover `#2A2A2A`.
+> Hold my spot: $500 CAD + tax
+Behaviour: smooth-scroll to `#register`.
+## 6. Section 2 — Details strip (`--bg-warm`)
+Four white cards in one row on desktop (`grid-template-columns: repeat(4,1fr)`, gap 20px), 2×2 on mobile (gap 12px). Each card: `--surface`, `1px solid --border`, radius 16px, shadow `sm`. Cabinet Grotesk value on top, uppercase label 12px beneath.
+| Value | Label |
+|---|---|
+| Mon, Sept 28, 2026 | DATE |
+| 11 AM to 3 PM MT | LIVE ON ZOOM (1 PM TO 5 PM ET) |
+| Recorded | YOU KEEP THE FULL SESSION |
+| $500 CAD + tax | PER PERSON, ONE PAYMENT |
+## 7. Section 3 — What the four hours cover (`--bg`)
+**H2** (max-width 820px, `text-wrap: balance`):
+> Half one is the five mistakes. Half two is the build.
+Then two cards, `1fr 1fr` gap 24px on desktop, stacked gap 16px on mobile. Each: `--surface`, `1px solid --border`, radius 16px, shadow `sm`, padding 36px. Crimson index top left, then title, then body.
+**01 · The five mistakes**
+> The first two hours are the five mistakes that stop almost every advisor channel before it works: making videos for other advisors instead of the person who needs you, treating YouTube like social media when it is a search engine, buying gear before you know what you are going to say, ending a good video with nowhere for the viewer to go, and stopping about two months before it starts working. All five are fixable and we fix them in the room.
+**02 · Build your system**
+> The second two hours are the build. We take the questions your clients already ask you, turn them into a list of videos worth making, set up the one thing that turns a viewer into a name in your inbox, and give you a weekly routine you can keep while you are still running a practice.
+Then a full-width card beneath, no index number, `1px solid --border-strong`, radius 16px, padding 36px, no shadow. Uppercase label then body (max-width 900px).
+**WHO THIS IS FOR**
+> An advisor starting from close to zero, or one with a handful of videos up and nothing to show for them. If you already have a channel bringing you clients every month, you do not need this day. The group stays small enough that Jared can look at your situation instead of talking in general terms.
+## 8. Section 4 — Who is teaching (`--bg-warm`)
+**H2** (max-width 760px):
+> Taught by someone who still does this every week.
+Desktop: two columns `400px 1fr`, gap 56px, `align-items: start`. Mobile: stacked, **photo first**.
+**Photo** — Jared studio portrait, `aspect-ratio: 4/5`, radius 16px, `object-fit: cover`, shadow `md`. The design ships a dashed placeholder; swap in the real asset. Alt text: `Jared Chamberlain`.
+**Paragraph** (Satoshi, 18px desktop / 17px mobile, ink):
+> Jared Chamberlain runs a 25-person real estate team in Calgary and has published a YouTube video every week since June 2020. That channel is the main reason the team's phone rings. He teaches the same system to service business owners through Attraction by Video.
+**Stat row** — four across on desktop with a `1px solid --border-strong` left divider on stats 2–4 and 20px inner padding; 2×2 on mobile with gap `24px 20px` and no dividers. Cabinet Grotesk 800 value, uppercase label under it, `line-height: 1.5` on the label so long labels wrap cleanly.
+| Value | Label |
+|---|---|
+| $3.9M+ | IN COMMISSION INCOME FROM ONE YOUTUBE CHANNEL |
+| 210 leads | FROM ONE VIDEO IN TWO DAYS |
+| 36 | WARM APPOINTMENTS IN JANUARY 2026 |
+| Weekly since June 2020 | NEVER MISSED A WEEK |
+**Partnership card** — full width under the stats, white, `1px solid --border`, radius 16px, shadow `sm`, padding 36px. Text only, no logos.
+**IN PARTNERSHIP WITH JIM CHAMBERLAIN AND EXPERIOR FINANCIAL GROUP**
+> Jim Chamberlain leads the Chamberlain Experior Group in Calgary, part of Experior Financial Group. This training was organised with Jim for Experior advisors and their teams across Canada.
+## 9. Section 5 — Registration form (`--ink`, white text)
+Anchor `id="register"`. Content max-width 560px, centred; headline and sub centred, fields left aligned.
+**H2** (white): `Hold your spot.`
+**Sub** (`rgba(255,255,255,0.7)`, 18px):
+> Five fields, then a secure Stripe payment. Your spot is confirmed the moment the payment goes through.
+**Fields** — single column `display:grid; gap:20px` (16px on mobile). Each: label above (Satoshi 500, 13px, white, 8px gap), input `--surface` background, `1px solid --border-strong`, radius 8px, padding `15px 16px`, font 16px, ink text, placeholder `--text-dim`, `box-sizing: border-box`, `width:100%`. Focus: `2px solid --azure` outline, `2px` offset.
+| # | Label | Name | Type | Required | Placeholder |
+|---|---|---|---|---|---|
+| 1 | First name | `firstName` | text | yes | — |
+| 2 | Last name | `lastName` | text | yes | — |
+| 3 | Email | `email` | email | yes | — |
+| 4 | Phone | `phone` | tel | yes | — |
+| 5 | YouTube channel URL (optional) | `youtubeUrl` | url | no | Leave blank if you do not have one yet |
+Validation: all four required fields non-empty; email must match a standard email pattern; phone at least 10 digits after stripping non-digits; `youtubeUrl` optional, and if present prepend `https://` when the user omits the scheme. Show errors inline beneath the field in `--crimson`, Satoshi 500, 13px. Do not use a toast.
+**Submit** — inverse pill: white background, ink text, Satoshi 700, 16px, radius 9999px, padding `19px 32px`, `width: 100%`. Hover `#F0F0F0`.
+- Default label: `Continue to payment: $500 CAD + tax`
+- Loading label: `Holding your spot...` with `disabled`, `cursor: not-allowed`, background `rgba(255,255,255,0.45)`, text `rgba(26,26,26,0.55)`. Enter this state on submit and stay in it until the Stripe redirect happens or an error returns.
+**Fine print** (max-width 520px, centred, 13px, `rgba(255,255,255,0.55)`):
+> You will be taken to a secure Stripe checkout. Tax is added at checkout based on your province. Recording included. The session runs with a minimum of five advisors.
+## 10. Section 6 — Footer (`--bg`, centred)
+Two-line wordmark set live in Cabinet Grotesk 900, 34px desktop / 28px mobile, tracking `-0.03em`, `line-height: 0.98`:
+```
+Attraction
+by Video      ← "by" in --azure
+```
+Then, stacked with 18px gaps:
+> A live training by Attraction by Video in partnership with Jim Chamberlain and Experior Financial Group.
+> jared@attractionbyvideo.com
+> 2026 Attraction by Video. All rights reserved.
+The email is ink, not azure, and is `mailto:` linked without underline. No nav, no social, no other links.
+## 11. Mobile sticky bar
+Mobile only (`< 768px`). `position: fixed; left:0; right:0; bottom:0`, `--ink` background, padding `14px 16px 18px` (respect `env(safe-area-inset-bottom)`), one full-width inverse pill:
+> Hold my spot: $500 + tax
+Taps scroll to `#register`. Hide it with an `IntersectionObserver` on the form section: when the form is at all visible, fade the bar out (opacity, 200ms — no transform, per the system's motion rule) and set `pointer-events: none`. Add `padding-bottom: 88px` to the page on mobile so the footer clears the bar.
+## 12. Payment flow
+1. Submit posts to `POST /api/register` with the five fields.
+2. Server stores the registration (name, email, phone, optional YouTube URL, timestamp) and creates a Stripe Checkout Session: one line item, **$500 CAD**, `automatic_tax: { enabled: true }`, `customer_email` prefilled, and the registration id in `metadata`.
+3. `success_url` → `/advisors/confirmed`. `cancel_url` → `/advisors#register`.
+4. Client redirects to the session URL. The button stays in its loading state through the redirect.
+5. Confirm on `checkout.session.completed` webhook, not on the success redirect. The webhook marks the registration paid and triggers the confirmation email carrying the Zoom link and an `.ics` calendar invite.
+6. Store `Mon, Sept 28, 2026 · 11:00–15:00 America/Edmonton` as the event time; render dates in `en-CA`.
+## 13. Confirmation page — `/advisors/confirmed`
+Single screen, `--bg`, centred, min-height `100vh` with the content vertically centred. Same footer as the main page, plus the wordmark repeated as a small header (28px desktop / 24px mobile, 44px / 32px padding, centred).
+Order: eyebrow pill → H1 → body → details line → CTA.
+**Eyebrow pill**: THE ADVISOR ATTRACTION INTENSIVE
+**H1** (max-width 900px):
+> Your spot is **held**.
+`held` in `--azure` — the only azure word on this page.
+**Body** (max-width 640px, 19px / 17px):
+> Watch your inbox for the confirmation email from Attraction by Video. The Zoom link and a calendar invite arrive with it. If the email is not there in ten minutes, check spam, then email jared@attractionbyvideo.com.
+**Details line** (14px / 13px, `--text-dim`):
+> Monday, September 28, 2026. 11 AM to 3 PM Mountain Time (1 PM to 5 PM Eastern). Live on Zoom.
+**CTA** — primary ink pill, links to `https://attractionbyvideo.com`:
+> Back to attractionbyvideo.com
+No sticky bar on this page.
+---
+## 14. Assets needed
+- Jared studio portrait, 4:5, minimum 1200×1500, served as WebP with a JPEG fallback.
+- Cabinet Grotesk (700/800/900) and Satoshi (400/500/700) `.woff2` files from Fontshare, self-hosted.
+- Nothing else. No logos, no icons, no illustrations.
+## 15. Accessibility and meta
+- Every input has a real `<label for>`. Errors linked with `aria-describedby`. Loading button carries `aria-busy="true"`.
+- The video iframe gets `title="The Advisor Attraction Intensive — what the day is and who it is for"`.
+- Section order is the DOM order; one `h1` per page, `h2` per section.
+- Focus visible everywhere: `2px solid #3DC3FF`, offset 2px.
+- Page title: `The Advisor Attraction Intensive — Attraction by Video`.
+- Meta description: `A four hour live training on Zoom with Jared Chamberlain, in partnership with Jim Chamberlain and Experior Financial Group.`
+- OG image: a 1200×630 card, canvas background, H1 in Cabinet Grotesk with `clients` in azure.
+## 16. Do not
+- No nav bar, no menu, no links other than the footer email and the confirmation CTA.
+- No testimonials, no FAQ, no countdown, no seat counter, no exit popup, no chat widget.
+- No em dashes in copy. No emoji. No exclamation points.
+- No second azure word. No crimson outside the index numbers. No third background colour.
+- No gradients, glows, coloured shadows, parallax, or scroll animation.
+- Do not rewrite a single line of copy above.
