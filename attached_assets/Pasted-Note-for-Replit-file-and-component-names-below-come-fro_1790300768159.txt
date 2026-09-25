@@ -1,0 +1,22 @@
+Note for Replit: file and component names below come from an older copy of this code. If a file has moved or been renamed, find the current equivalent (for example, every form that posts to a leadconnectorhq.com webhook) and apply the change there. List any file you could not match in your summary.
+
+Update all three forms that post to GHL: components/AuditForm.tsx, pages/AuditLanding.tsx and components/RegistrationModal.tsx. Do not change their fields, validation, GHL webhook URLs or redirects.
+
+1. Shared helper src/lib/tracking.ts exporting getTrackingPayload() which returns:
+
+ts
+{
+  abv_vid, abv_sid, abv_event_id,          // from window.abv.ids() and window.abv.eventId()
+  utm_source, utm_medium, utm_campaign, utm_term, utm_content,
+  campaign_id, adset_id, ad_id, fbclid,    // from the URL, falling back to window.abv.ids().attribution
+  fbp, fbc,                                // from window.abv.ids()
+  landing_page: window.location.pathname
+}
+
+Every value falls back to an empty string. If window.abv isn't loaded (blocked by an ad blocker), generate abv_event_id locally with crypto.randomUUID() and read the UTMs from the URL, so the form still works.
+
+2. In each form's submit handler, before the fetch to GHL: call getTrackingPayload(), spread it into the JSON body (it replaces the three existing utm lines), and call window.abv?.identify({ email, phone, name, eventId: abv_event_id }). After GHL responds OK and before the redirect, call trackPixel('Lead', { content_name: '<form key>' }, abv_event_id) for the two audit forms and trackPixel('CompleteRegistration', { content_name: 'webinar' }, abv_event_id) for the webinar form. Delay the redirect by up to 300 ms so the Pixel request can leave, without blocking longer than that.
+
+3. Jared, after this is live: in GHL, open the "#1 Send to Member Site - Audit Request" webhook action and add these body fields, mapped from the inbound webhook data (the same way the channel URL fix was done): abv_vid, abv_event_id, utm_term, utm_content, campaign_id, adset_id, ad_id, fbclid, fbp, fbc. The members site already reads them (prompt M3). Optional but recommended: map the UTM fields into GHL contact custom fields too, so GHL reports show the source.
+
+Verify after implementation: Open /audit?abv_debug=1&utm_source=facebook&utm_content=test-ad&ad_id=123&fbclid=abc, submit the form with a test email. In the Network tab, the GHL request body contains abv_vid, abv_event_id, utm_content=test-ad, ad_id=123 and fbc. Pixel Helper shows a Lead event with an event ID matching abv_event_id. The console shows an identify event. Repeat on the home page form and the webinar form.

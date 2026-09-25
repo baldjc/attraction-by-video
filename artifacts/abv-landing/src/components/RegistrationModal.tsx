@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { WebinarConfig } from '../lib/site-config';
+import { getTrackingPayload, identifyLead, waitForConversion } from '../lib/tracking';
+import { trackPixel } from '../lib/pixel';
 
 interface Props {
   config: WebinarConfig;
@@ -21,9 +23,9 @@ export function RegistrationModal({ config, onClose }: Props) {
     setSubmitting(true);
     setError('');
 
-    const params = new URLSearchParams(window.location.search);
-
     try {
+      const tracking = getTrackingPayload();
+      identifyLead({ email: formData.email, phone: formData.phone, name: formData.name, eventId: tracking.abv_event_id });
       const response = await fetch('https://services.leadconnectorhq.com/hooks/vEIiKAjpBkCDrabeDre7/webhook-trigger/1848c4f4-2465-4d81-847e-1e68b3bb0214', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -32,13 +34,13 @@ export function RegistrationModal({ config, onClose }: Props) {
           email: formData.email,
           phone: formData.phone,
           tags: ['webinar-registration'],
-          utm_source: params.get('utm_source') || '',
-          utm_medium: params.get('utm_medium') || '',
-          utm_campaign: params.get('utm_campaign') || '',
+          ...tracking,
         }),
       });
 
       if (response.ok) {
+        trackPixel('CompleteRegistration', { content_name: 'webinar' }, tracking.abv_event_id);
+        await waitForConversion();
         window.location.href = '/webinar-thank-you';
       } else {
         setError('Something went wrong. Please try again.');

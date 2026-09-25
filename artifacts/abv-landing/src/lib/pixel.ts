@@ -10,7 +10,11 @@ export function trackPixel(
   eventId?: string,
 ) {
   if (typeof window !== "undefined" && typeof window.fbq === "function") {
-    window.fbq("track", event, params, { eventID: eventId });
+    try {
+      window.fbq("track", event, params, { eventID: eventId });
+    } catch {
+      // A blocked or faulty third-party script must not disrupt a successful form submit.
+    }
   }
 }
 

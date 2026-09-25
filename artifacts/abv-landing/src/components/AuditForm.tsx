@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useInView } from '../hooks/useInView';
+import { getTrackingPayload, identifyLead, waitForConversion } from '../lib/tracking';
+import { trackPixel } from '../lib/pixel';
 
 interface FormData {
   name: string;
@@ -42,9 +44,9 @@ export function AuditForm() {
     setSubmitting(true);
     setError('');
 
-    const params = new URLSearchParams(window.location.search);
-
     try {
+      const tracking = getTrackingPayload();
+      identifyLead({ email: formData.email, phone: formData.phone, name: formData.name, eventId: tracking.abv_event_id });
       const GHL_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/vEIiKAjpBkCDrabeDre7/webhook-trigger/09f67f89-b6c3-4d2f-a66b-36936c8aad46';
 
       const response = await fetch(GHL_WEBHOOK_URL, {
@@ -57,13 +59,13 @@ export function AuditForm() {
           youtube_channel_url: formData.youtubeUrl,
           Current_YouTube_Commission: formData.currentCommission,
           Desired_YouTube_Commission: formData.desiredCommission,
-          utm_source: params.get('utm_source') || '',
-          utm_medium: params.get('utm_medium') || '',
-          utm_campaign: params.get('utm_campaign') || '',
+          ...tracking,
         }),
       });
 
       if (response.ok) {
+        trackPixel('Lead', { content_name: 'home-audit' }, tracking.abv_event_id);
+        await waitForConversion();
         window.location.href = '/thank-you';
       } else {
         setError('Something went wrong. Please try again.');
