@@ -111,7 +111,7 @@ export function WebinarRegistration() {
       {modalOpen && <RegistrationModal config={wc} onClose={() => setModalOpen(false)} />}
 
       {/* ── 1. HERO ── */}
-      <section style={{ background: '#0d0d0d', padding: 'clamp(120px,12vw,180px) 24px clamp(80px,8vw,120px)', position: 'relative', overflow: 'hidden' }}>
+      <section data-section="hero" style={{ background: '#0d0d0d', padding: 'clamp(120px,12vw,180px) 24px clamp(80px,8vw,120px)', position: 'relative', overflow: 'hidden' }}>
         {/* Dot grid */}
         <div style={{
           position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none',
@@ -205,7 +205,7 @@ export function WebinarRegistration() {
       </section>
 
       {/* ── 2. PROBLEM / EMPATHY ── */}
-      <section style={{ background: '#FAFAF8', padding: 'clamp(80px,8vw,120px) 24px' }}>
+      <section data-section="problem" style={{ background: '#FAFAF8', padding: 'clamp(80px,8vw,120px) 24px' }}>
         <div ref={problem.ref} className="container" style={{
           maxWidth: '1100px',
           opacity: problem.visible ? 1 : 0,
@@ -353,7 +353,7 @@ export function WebinarRegistration() {
       </section>
 
       {/* ── 3. THE ALTERNATIVE ── */}
-      <section style={{ background: '#F5F4F0', padding: 'clamp(80px,8vw,120px) 24px' }}>
+      <section data-section="alternative" style={{ background: '#F5F4F0', padding: 'clamp(80px,8vw,120px) 24px' }}>
         <div ref={alt.ref} style={{
           opacity: alt.visible ? 1 : 0,
           transform: alt.visible ? 'none' : 'translateY(32px)',
@@ -400,7 +400,7 @@ export function WebinarRegistration() {
       </section>
 
       {/* ── 4. WHAT YOU'LL DISCOVER ── */}
-      <section style={{ background: '#0d0d0d', padding: 'clamp(80px,8vw,120px) 24px', position: 'relative', overflow: 'hidden' }}>
+      <section data-section="what-youll-discover" style={{ background: '#0d0d0d', padding: 'clamp(80px,8vw,120px) 24px', position: 'relative', overflow: 'hidden' }}>
         {/* Dot grid */}
         <div style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', backgroundImage: 'radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
         {/* Azure glow — top left */}
@@ -469,7 +469,7 @@ export function WebinarRegistration() {
       </section>
 
       {/* ── 5. ABOUT YOUR HOST ── */}
-      <section style={{ background: '#FAFAF8', padding: 'clamp(80px,8vw,120px) 24px' }}>
+      <section data-section="about" style={{ background: '#FAFAF8', padding: 'clamp(80px,8vw,120px) 24px' }}>
         <div ref={about.ref} className="container" style={{
           maxWidth: '1100px',
           opacity: about.visible ? 1 : 0,
@@ -536,7 +536,7 @@ export function WebinarRegistration() {
       </section>
 
       {/* ── 6. THE HARD WAY ── */}
-      <section style={{ background: '#EEF1F6', padding: 'clamp(80px,8vw,120px) 24px', position: 'relative', overflow: 'hidden' }}>
+      <section data-section="hard-way" style={{ background: '#EEF1F6', padding: 'clamp(80px,8vw,120px) 24px', position: 'relative', overflow: 'hidden' }}>
         {/* Subtle copper glow — center */}
         <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: '800px', height: '500px', zIndex: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse, rgba(211,117,61,0.07) 0%, transparent 65%)' }} />
         <div ref={hardway.ref} className="container" style={{
@@ -596,7 +596,7 @@ export function WebinarRegistration() {
       </section>
 
       {/* ── 7. FINAL URGENCY CLOSE ── */}
-      <section style={{ background: '#0d0d0d', padding: 'clamp(80px,8vw,120px) 24px', position: 'relative', overflow: 'hidden' }}>
+      <section data-section="final-close" style={{ background: '#0d0d0d', padding: 'clamp(80px,8vw,120px) 24px', position: 'relative', overflow: 'hidden' }}>
         {/* Dot grid */}
         <div style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none', backgroundImage: 'radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
         {/* Crimson glow — upper right */}

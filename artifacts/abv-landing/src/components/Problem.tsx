@@ -12,7 +12,7 @@ export function Problem() {
   const { ref, isVisible } = useInView();
 
   return (
-    <section id="why" style={{ background: 'var(--bg-warm)', padding: '120px 0' }}>
+    <section id="why" data-section="problem" style={{ background: 'var(--bg-warm)', padding: '120px 0' }}>
       <div className="container">
         <div ref={ref} className={`grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 items-start fade-up ${isVisible ? 'visible' : ''}`}>
           

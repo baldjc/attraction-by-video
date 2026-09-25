@@ -5,7 +5,7 @@ export function Hero() {
   const { ref, isVisible } = useInView();
 
   return (
-    <section id="hero" style={{
+    <section id="hero" data-section="hero" style={{
       paddingTop: '120px',
       paddingBottom: '80px',
     }}>
@@ -100,7 +100,7 @@ export function Hero() {
           </div>
 
           {/* Full-width video */}
-          <div style={{ position: 'relative', maxWidth: '1040px', margin: '0 auto' }}>
+          <div data-section="vsl" style={{ position: 'relative', maxWidth: '1040px', margin: '0 auto' }}>
             <div style={{
               borderRadius: '24px',
               overflow: 'hidden',
@@ -109,6 +109,7 @@ export function Hero() {
               boxShadow: '0 32px 80px rgba(0,0,0,0.18)',
             }}>
               <iframe
+                data-video="homepage-vsl"
                 src="https://player.mediadelivery.net/play/712748/38b436f7-425e-4124-959d-901b79d8f952?autoplay=true&muted=false"
                 title="Attraction by Video VSL"
                 allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"

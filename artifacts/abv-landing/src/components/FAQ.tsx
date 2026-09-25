@@ -113,7 +113,7 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section style={{ background: 'var(--bg-primary)', padding: '100px 0' }}>
+    <section data-section="faq" style={{ background: 'var(--bg-primary)', padding: '100px 0' }}>
       <div className="container">
         <div
           ref={ref}

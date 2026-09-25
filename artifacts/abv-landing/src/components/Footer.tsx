@@ -14,6 +14,9 @@ export function Footer() {
           <a href="/privacy" style={{ color: 'inherit', textDecoration: 'none' }} onMouseOver={(e) => e.currentTarget.style.textDecoration = 'underline'} onMouseOut={(e) => e.currentTarget.style.textDecoration = 'none'}>Privacy Policy</a>
           <a href="/terms" style={{ color: 'inherit', textDecoration: 'none' }} onMouseOver={(e) => e.currentTarget.style.textDecoration = 'underline'} onMouseOut={(e) => e.currentTarget.style.textDecoration = 'none'}>Terms of Service</a>
         </div>
+        <p style={{ marginTop: '20px', fontSize: '11px', lineHeight: 1.6 }}>
+          We use cookies to understand how this site is used and to measure our ads. See our <a href="/privacy" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</a>.
+        </p>
       </div>
     </footer>
   );

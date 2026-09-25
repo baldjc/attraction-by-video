@@ -108,7 +108,7 @@ export function AuditForm() {
   };
 
   return (
-    <section id="audit" style={{ background: 'var(--bg-primary)', padding: '120px 0' }}>
+    <section id="audit" data-section="audit-form" style={{ background: 'var(--bg-primary)', padding: '120px 0' }}>
       <div className="container" ref={ref}>
         <div className={`grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start fade-up ${isVisible ? 'visible' : ''}`}>
 
@@ -150,7 +150,7 @@ export function AuditForm() {
 
           {/* RIGHT (form) */}
           <div style={{ background: '#fff', borderRadius: '24px', border: '1px solid var(--border)', padding: '40px', boxShadow: 'var(--shadow-md)' }}>
-            <form onSubmit={handleSubmit}>
+            <form data-form="home-audit" onSubmit={handleSubmit}>
               <input type="hidden" name="utm_source" value={utms.source} />
               <input type="hidden" name="utm_medium" value={utms.medium} />
               <input type="hidden" name="utm_campaign" value={utms.campaign} />

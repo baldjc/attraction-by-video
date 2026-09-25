@@ -1,0 +1,25 @@
+Note for Replit: file and component names below come from an older copy of this code. If a file has moved or been renamed, find the current equivalent (for example, every form that posts to a leadconnectorhq.com webhook) and apply the change there. List any file you could not match in your summary.
+
+Jared, before pasting: add VITE_CLARITY_ID as a secret in this Replit project (see the spec, manual step 6). The Meta Pixel (ID 1143327894272898) is already installed on the live site, so no Pixel secret is needed here.
+
+1. Tracking tags in index.html head. Keep the existing t.js tag exactly as it is. Add after it:
+
+html
+<script>window.abv=window.abv||{q:[]};</script>
+<script async src="https://members.attractionbyvideo.com/i.js"></script>
+
+2. Meta Pixel. The Meta Pixel (ID 1143327894272898) is already installed in index.html and fires one PageView on the first page load. Do not add a second Pixel or call fbq('init') again. Create src/lib/pixel.ts that exports trackPixel(event, params, eventId), which calls window.fbq('track', event, params, { eventID: eventId }) only when window.fbq exists. Also fire fbq('track', 'PageView') on each wouter route change after the first load (listen to location changes in App.tsx), so moving from / to /audit inside the site counts as a page view. Load Clarity (step 3) from the same module, imported in main.tsx.
+
+3. Microsoft Clarity. In the same module, inject the standard Clarity tag using import.meta.env.VITE_CLARITY_ID. Skip if empty.
+
+4. Section labels. Add a data-section attribute to every top level section so the Funnel Insights section report reads clearly. Home page (App.tsx LandingPage, in order): hero, vsl, problem, platform, services, results, testimonials, about, faq, audit-preview, audit-form, direct-join, final-close. Put the attribute on each component's outer section element (for the VSL, on the wrapping section in App.tsx). Do the same for each visible block on /audit (AuditLanding.tsx), /webinar-registration and /thank-you, using short lowercase names that describe the block. Add data-video="homepage-vsl" and data-video="audit-vsl" to the video element in VideoPlayer.tsx based on its slot prop. Give each form a data-form attribute: home-audit (AuditForm), audit-page (AuditLanding), webinar (RegistrationModal).
+
+5. Privacy page and terms page. The footer links to /privacy and /terms but no routes exist, so both 404. Add routes and simple pages in the site's existing style for both. The privacy page must include this section (Jared will have the full policy wording reviewed, so mark the rest of the page with a visible "Policy text pending review" note until he replaces it):
+
+How we measure this site. We use cookies and similar tools, including Meta Pixel and Microsoft Clarity, to understand how visitors use our pages and to measure our advertising. This includes pages viewed, time on page, clicks, and how much of our videos you watch. We do not record what you type into forms, except the contact details you choose to submit. Contact details you submit are shared with Meta in scrambled (hashed) form to measure our ads. You can block cookies in your browser settings at any time. Questions: jared@attractionbyvideo.com.
+
+For /terms, create the page shell with the same "pending review" note.
+
+6. Footer notice. In Footer.tsx, add one small line: "We use cookies to understand how this site is used and to measure our ads. See our Privacy Policy." with Privacy Policy linking to /privacy. The /audit page has no global footer by design. Add the same line in small muted text at the very bottom of that page.
+
+Verify after implementation: Open attractionbyvideo.com/?abv_debug=1 in the preview. The console shows page_view, scroll and section_view events with the new section names as you scroll. Meta's Pixel Helper browser extension shows PageView firing once on load and once after navigating to /audit. /privacy and /terms load. The existing t.js tag still loads (check the Network tab).

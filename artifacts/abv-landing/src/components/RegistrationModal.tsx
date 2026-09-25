@@ -103,7 +103,7 @@ export function RegistrationModal({ config, onClose }: Props) {
           {config.date} at {config.time}
         </p>
 
-        <form onSubmit={handleSubmit}>
+        <form data-form="webinar" onSubmit={handleSubmit}>
           {[
             { label: 'Full Name', key: 'name', type: 'text', placeholder: 'Jane Smith' },
             { label: 'Email', key: 'email', type: 'email', placeholder: 'jane@example.com' },

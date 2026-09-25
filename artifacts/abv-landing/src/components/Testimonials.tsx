@@ -107,7 +107,7 @@ export function Testimonials() {
   const { ref, isVisible } = useInView();
 
   return (
-    <section id="proof" style={{ background: 'var(--bg-primary)', padding: '120px 0' }}>
+    <section id="proof" data-section="testimonials" style={{ background: 'var(--bg-primary)', padding: '120px 0' }}>
       <div className="container" ref={ref}>
 
         {/* HEADER */}

@@ -22,7 +22,7 @@ export function DirectJoin() {
   const { ref, isVisible } = useInView();
 
   return (
-    <section id="join" style={{ background: 'var(--bg-warm)', padding: '100px 0' }}>
+    <section id="join" data-section="direct-join" style={{ background: 'var(--bg-warm)', padding: '100px 0' }}>
       <div className="container" ref={ref}>
         <div className={`fade-up ${isVisible ? 'visible' : ''}`}>
 

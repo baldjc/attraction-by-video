@@ -5,7 +5,7 @@ export function HireAHuman() {
   const { ref, isVisible } = useInView();
 
   return (
-    <section id="services" style={{ background: 'var(--bg-warm)', padding: '120px 0' }}>
+    <section id="services" data-section="services" style={{ background: 'var(--bg-warm)', padding: '120px 0' }}>
       <div className="container" ref={ref}>
         
         {/* HEADER */}

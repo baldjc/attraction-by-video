@@ -199,6 +199,7 @@ export function VideoPlayer({ slot, unmuteLabel = 'Click to hear Jared', classNa
         className={className}
       >
         <iframe
+          data-video={`${slot}-vsl`}
           src={videoUrl}
           style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 'none' }}
           loading="lazy"
@@ -213,6 +214,7 @@ export function VideoPlayer({ slot, unmuteLabel = 'Click to hear Jared', classNa
   return (
     <div style={{ ...wrapperStyle, ...style }} className={className}>
       <video
+        data-video={`${slot}-vsl`}
         ref={videoRef}
         muted
         autoPlay

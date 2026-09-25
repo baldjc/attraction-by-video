@@ -22,7 +22,7 @@ export function PlatformShowcase() {
   }, [isVisible]);
 
   return (
-    <section id="platform" style={{ background: 'var(--bg-primary)', padding: '120px 0' }}>
+    <section id="platform" data-section="platform" style={{ background: 'var(--bg-primary)', padding: '120px 0' }}>
       <div className="container" ref={ref}>
         
         {/* HEADER */}

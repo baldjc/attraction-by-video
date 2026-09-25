@@ -282,7 +282,7 @@ export function AuditLanding() {
         flexDirection: 'column',
       }}>
         {/* A. Top bar */}
-        <div className="audit-header" style={{
+        <div className="audit-header" data-section="header" style={{
           padding: '10px 24px',
           borderBottom: '1px solid var(--border)',
           background: 'var(--bg-primary)',
@@ -295,7 +295,7 @@ export function AuditLanding() {
         </div>
 
         {/* Video */}
-        <div className="audit-video-band" style={{ background: '#0d0d0d', padding: '16px 24px' }}>
+        <div className="audit-video-band" data-section="audit-vsl" style={{ background: '#0d0d0d', padding: '16px 24px' }}>
           <div className="audit-video-wrap" style={{ maxWidth: '560px', margin: '0 auto', width: '100%' }}>
             <VideoPlayer slot="audit" unmuteLabel="Click to hear Jared" />
           </div>
@@ -314,7 +314,7 @@ export function AuditLanding() {
             <div className="audit-left">
 
               {/* Copy */}
-              <div className="audit-copy">
+              <div className="audit-copy" data-section="audit-copy">
                 {/* Eyebrow */}
                 <p style={{
                   fontSize: '12px', fontWeight: 700,
@@ -356,7 +356,7 @@ export function AuditLanding() {
               </div>
 
               {/* Proof panel */}
-              <div className="audit-proof">
+              <div className="audit-proof" data-section="audit-proof">
                 <div style={{
                   background: 'var(--bg-dark)',
                   borderRadius: '16px',
@@ -419,7 +419,7 @@ export function AuditLanding() {
             </div>{/* end audit-left */}
 
             {/* C. FORM */}
-            <div className="audit-form">
+            <div className="audit-form" data-section="audit-form">
               <div style={{
                 background: '#fff',
                 border: '1px solid var(--border)',
@@ -453,7 +453,7 @@ export function AuditLanding() {
 
                 {/* ── STEP 1 ── */}
                 {step === 1 && (
-                  <form onSubmit={handleStep1Continue}>
+                  <form data-form="audit-page" onSubmit={handleStep1Continue}>
                     <div className="audit-form-row">
                       <div>
                         <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
@@ -524,7 +524,7 @@ export function AuditLanding() {
 
                 {/* ── STEP 2 ── */}
                 {step === 2 && (
-                  <form onSubmit={handleSubmit}>
+                  <form data-form="audit-page" onSubmit={handleSubmit}>
                     <div style={{ marginBottom: '12px' }}>
                       <label style={{ fontSize: '12px', fontWeight: 600, color: '#1A1A1A', display: 'block', marginBottom: '5px' }}>
                         Roughly how much GCI did you earn in the last 12 months?
@@ -615,6 +615,9 @@ export function AuditLanding() {
 
           </div>
         </div>
+        <p style={{ fontSize: '11px', color: 'var(--text-muted)', textAlign: 'center', padding: '6px 24px', margin: 0 }}>
+          We use cookies to understand how this site is used and to measure our ads. See our <a href="/privacy" style={{ color: 'inherit', textDecoration: 'underline' }}>Privacy Policy</a>.
+        </p>
       </div>
     </>
   );

@@ -5,7 +5,7 @@ export function AboutJared() {
   const { ref, isVisible } = useInView();
 
   return (
-    <section id="about" style={{ background: 'var(--bg-primary)', padding: '120px 0' }}>
+    <section id="about" data-section="about" style={{ background: 'var(--bg-primary)', padding: '120px 0' }}>
       <div className="container" ref={ref}>
         <div className={`grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-12 md:gap-20 items-center fade-up ${isVisible ? 'visible' : ''}`}>
           

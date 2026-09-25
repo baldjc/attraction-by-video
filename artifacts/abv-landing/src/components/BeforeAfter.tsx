@@ -144,7 +144,7 @@ export function BeforeAfter() {
   }, [isVisible]);
 
   return (
-    <section id="results" style={{ background: 'var(--bg-dark)', color: '#fff', padding: '120px 0' }}>
+    <section id="results" data-section="results" style={{ background: 'var(--bg-dark)', color: '#fff', padding: '120px 0' }}>
       <div className="container">
 
         {/* HEADER */}

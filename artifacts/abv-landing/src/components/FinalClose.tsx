@@ -6,7 +6,7 @@ export function FinalClose() {
   const { ref, isVisible } = useInView();
 
   return (
-    <section style={{ background: 'var(--bg-dark)', color: '#fff', padding: '120px 0', textAlign: 'center' }}>
+    <section data-section="final-close" style={{ background: 'var(--bg-dark)', color: '#fff', padding: '120px 0', textAlign: 'center' }}>
       <div className="container" ref={ref}>
         <div className={`fade-up ${isVisible ? 'visible' : ''}`}>
           <div style={{ fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.15em', color: 'rgba(255,255,255,0.3)', marginBottom: '16px' }}>Ready?</div>

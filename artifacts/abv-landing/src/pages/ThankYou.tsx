@@ -108,7 +108,7 @@ export function ThankYou() {
       </nav>
 
       {/* MAIN CONTENT */}
-      <main style={{
+      <main data-section="audit-confirmation" style={{
         flex: 1,
         display: 'flex',
         alignItems: 'center',
@@ -150,7 +150,7 @@ export function ThankYou() {
           </p>
 
           {/* WHAT TO EXPECT CARD */}
-          <div style={{
+          <div data-section="what-happens-next" style={{
             background: 'var(--bg-card)',
             border: '1px solid var(--border)',
             borderRadius: '24px',

@@ -1,4 +1,5 @@
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import { useEffect, useRef } from "react";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -28,6 +29,8 @@ import { DirectJoin } from "./components/DirectJoin";
 import { FinalClose } from "./components/FinalClose";
 import { StickyJoinBar } from "./components/StickyJoinBar";
 import { Footer } from "./components/Footer";
+import { Privacy, Terms } from "./pages/Legal";
+import { trackPixel } from "./lib/pixel";
 
 const queryClient = new QueryClient();
 
@@ -88,10 +91,27 @@ function Router() {
       <Route path="/speaking" component={Speaking} />
       <Route path="/advisors/confirmed" component={AdvisorsConfirmed} />
       <Route path="/advisors" component={Advisors} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
       <Route path="/admin/video" component={AdminVideo} />
       <Route component={NotFound} />
     </Switch>
   );
+}
+
+function RoutePageViews() {
+  const [location] = useLocation();
+  const firstLocation = useRef<string | null>(null);
+  useEffect(() => {
+    // index.html sends the first PageView; only client-side route changes need another.
+    if (firstLocation.current === null) {
+      firstLocation.current = location;
+    } else if (firstLocation.current !== location) {
+      firstLocation.current = location;
+      trackPixel("PageView");
+    }
+  }, [location]);
+  return null;
 }
 
 function App() {
@@ -99,6 +119,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <RoutePageViews />
           <Router />
         </WouterRouter>
         <Toaster />
