@@ -10,6 +10,7 @@ interface AbvTracker {
   ids?: () => AbvIds;
   eventId?: () => string;
   identify?: (contact: { email: string; phone: string; name: string; eventId: string }) => void;
+  variantText?: (slot: string) => string | null | undefined | Promise<string | null | undefined>;
 }
 
 declare global {

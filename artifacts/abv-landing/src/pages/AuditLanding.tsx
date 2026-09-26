@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { VideoPlayer } from '../components/VideoPlayer';
 import { ChannelPicker, type ConfirmedChannel } from '../components/ChannelPicker';
+import { ExpText } from '../components/ExpText';
 import { getTrackingPayload, identifyLead, waitForConversion } from '../lib/tracking';
 import { trackPixel } from '../lib/pixel';
 
@@ -322,17 +323,17 @@ export function AuditLanding() {
               {/* Copy */}
               <div className="audit-copy" data-section="audit-copy">
                 {/* Eyebrow */}
-                <p style={{
+                <ExpText slot="audit-eyebrow" as="p" style={{
                   fontSize: '12px', fontWeight: 700,
                   textTransform: 'uppercase', letterSpacing: '0.1em',
                   color: 'var(--accent-azure)',
                   marginBottom: '10px',
                 }}>
                   For real estate agents posting on YouTube
-                </p>
+                </ExpText>
 
                 {/* Headline */}
-                <h1 style={{
+                <ExpText slot="audit-headline" as="h1" style={{
                   fontFamily: "'Cabinet Grotesk', sans-serif",
                   fontWeight: 900,
                   fontSize: 'clamp(20px, 2.4vw, 34px)',
@@ -343,15 +344,15 @@ export function AuditLanding() {
                 }}>
                   Realtors who've posted 20+ YouTube videos and got 0 clients:{' '}
                   <span style={{ color: 'var(--accent-crimson)' }}>this free audit shows you exactly why.</span>
-                </h1>
+                </ExpText>
 
                 {/* Sub-headline */}
-                <p style={{
+                <ExpText slot="audit-subhead" as="p" style={{
                   fontSize: '14px', color: 'var(--text-secondary)',
                   lineHeight: 1.65, marginBottom: '12px',
                 }}>
                   I'll personally score your channel against 16 proven principles and send you a personalized report in 48 hours showing:
-                </p>
+                </ExpText>
 
                 {/* Bullets */}
                 <ul className="audit-bullets">
@@ -589,7 +590,7 @@ export function AuditLanding() {
                       onMouseOver={(e) => { if (!submitting) { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 24px rgba(0,0,0,0.15)'; } }}
                       onMouseOut={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
                     >
-                      {submitting ? 'Sending…' : 'Send Me My Free 16‑Point Audit'}
+                      {submitting ? 'Sending…' : <ExpText slot="audit-button">Send Me My Free 16‑Point Audit</ExpText>}
                     </button>
 
                     {/* Trust copy */}
