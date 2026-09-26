@@ -100,6 +100,7 @@ export function AuditLanding() {
       );
       if (res.ok) {
         trackPixel('Lead', { content_name: 'audit-page' }, tracking.abv_event_id);
+        trackPixel('SubmitApplication', { content_name: 'audit-page' }, tracking.abv_event_id + '-sa');
         await waitForConversion();
         window.location.href = '/thank-you';
       }

@@ -65,6 +65,7 @@ export function AuditForm() {
 
       if (response.ok) {
         trackPixel('Lead', { content_name: 'home-audit' }, tracking.abv_event_id);
+        trackPixel('SubmitApplication', { content_name: 'home-audit' }, tracking.abv_event_id + '-sa');
         await waitForConversion();
         window.location.href = '/thank-you';
       } else {
