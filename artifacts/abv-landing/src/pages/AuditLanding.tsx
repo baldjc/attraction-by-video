@@ -279,7 +279,7 @@ export function AuditLanding() {
             <p className="audit-reassurance">No sales call. No newsletter pitch. Just your report.</p>
           </form>
           <ul className="audit-proof-list">
-            <li>Built a channel that's produced $44M in sales from YouTube.</li>
+            <li>Built a channel that's produced $293M+ in sales from YouTube.</li>
             <li>Channel has generated weekly inbound transactions since 2020.</li>
             <li>One video produced 210 leads (name, phone, email, address) in 2 days.</li>
           </ul>
