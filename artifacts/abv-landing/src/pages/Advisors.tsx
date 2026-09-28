@@ -19,7 +19,7 @@ const emptyForm: FormValues = {
 };
 
 const details = [
-  ["Mon, Sept 28, 2026", "Date"],
+  ["Mon, Oct 19, 2026", "Date"],
   ["11 AM to 3 PM MT", "Live on Zoom (1 PM to 5 PM ET)"],
   ["Recorded", "You keep the full session"],
   ["$500 CAD + tax", "Per person, one payment"],
@@ -366,7 +366,7 @@ export function AdvisorsConfirmed() {
         <Eyebrow />
         <h1>Your spot is <span>held</span>.</h1>
         <p>Watch your inbox for the confirmation email from Attraction by Video. The Zoom link and a calendar invite arrive with it. If the email is not there in ten minutes, check spam, then email jared@attractionbyvideo.com.</p>
-        <div className="adv-confirmed-details">Monday, September 28, 2026. 11 AM to 3 PM Mountain Time (1 PM to 5 PM Eastern). Live on Zoom.</div>
+        <div className="adv-confirmed-details">Monday, October 19, 2026. 11 AM to 3 PM Mountain Time (1 PM to 5 PM Eastern). Live on Zoom.</div>
         <a className="adv-primary" href="https://attractionbyvideo.com">Back to attractionbyvideo.com</a>
       </main>
       <Footer confirmed />
