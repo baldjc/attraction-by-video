@@ -1,0 +1,1 @@
+- [Audit video still capture](audit-video-still-capture.md) — direct HLS capture needs browser-like headers; keep source-frame fidelity for the poster.

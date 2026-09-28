@@ -103,9 +103,13 @@ function AuditVideo() {
       {status === 'missing' && <div className="audit-video-status">Video is currently unavailable.</div>}
       {status === 'error' && <div className="audit-video-status"><div>Video could not be loaded.<br /><button type="button" className="audit-video-retry" onClick={() => window.location.reload()} data-testid="button-retry-video">Retry</button></div></div>}
       {url && status === 'ready' && (
-        <button type="button" className="audit-video-play" onClick={() => setStatus('playing')} aria-label="Play Jared's audit video" data-testid="button-play-audit-video">
-          <span className="audit-video-play-mark" aria-hidden="true">▶</span>
-        </button>
+        <>
+          <img className="audit-video-poster" src={`${ASSET}jared-audit-poster.jpg`} alt="" loading="lazy" decoding="async" />
+          <button type="button" className="audit-video-play" onClick={() => setStatus('playing')} aria-label="Play message from Jared" data-testid="button-play-audit-video">
+            <span className="audit-video-play-mark" aria-hidden="true">▶</span>
+            <span className="audit-video-label" aria-hidden="true">Message from Jared</span>
+          </button>
+        </>
       )}
       {url && status === 'playing' && (isEmbed
         ? <iframe title="Jared's audit video" src={`${url}${url.includes('?') ? '&' : '?'}autoplay=1`} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
