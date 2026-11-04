@@ -6,6 +6,9 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
+// The host sits in front as a proxy, so the rate limiter needs the real client IP.
+app.set("trust proxy", 1);
+
 app.use(
   pinoHttp({
     logger,
