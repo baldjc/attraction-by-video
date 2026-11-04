@@ -111,13 +111,13 @@ export function Hero() {
             }}>
               <iframe
                 data-video="homepage-vsl"
-                src="https://player.mediadelivery.net/play/712748/38b436f7-425e-4124-959d-901b79d8f952?autoplay=true&muted=false"
+                src="https://player.mediadelivery.net/play/712748/38b436f7-425e-4124-959d-901b79d8f952?autoplay=true&muted=true&preload=true"
                 title="Attraction by Video VSL"
                 allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
                 loading="eager"
                 style={{ width: '100%', height: '100%', border: 'none' }}
               />
-              {/* Browsers can block audible autoplay; this visual prompt points visitors to Bunny's player control. */}
+              {/* Browsers only allow autoplay when muted, so the video starts silent and this prompt points visitors to Bunny's speaker control. */}
               <div style={{
                 position: 'absolute',
                 top: '20px',
@@ -138,7 +138,7 @@ export function Hero() {
                   <path d="M4 10v4h4l5 4V6l-5 4H4Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
                   <path d="M17 9.5c1.4 1.4 1.4 3.6 0 5M19.5 7c2.8 2.8 2.8 7.2 0 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
                 </svg>
-                Sound on — tap the speaker if needed
+                Tap the speaker for sound
               </div>
             </div>
 
