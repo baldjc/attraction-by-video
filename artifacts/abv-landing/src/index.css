@@ -255,3 +255,14 @@
     border-right: none;
   }
 }
+
+/* Homepage video sound button: smaller and tucked into the bottom corner on phones so it doesn't cover the speaker. */
+@media (max-width: 640px) {
+  .vsl-sound-btn {
+    top: auto !important;
+    bottom: 12px !important;
+    right: 12px !important;
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
+}
