@@ -16,7 +16,7 @@ export interface LegalDoc {
   sections: LegalSection[];
 }
 
-const CONTACT = "jared@attractionbyvideo.com";
+const CONTACT = "team@attractionbyvideo.com";
 
 export const PRIVACY: LegalDoc = {
   title: "Privacy Policy",
