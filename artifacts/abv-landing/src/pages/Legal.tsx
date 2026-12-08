@@ -1,33 +1,56 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Nav } from "../components/Nav";
 import { Footer } from "../components/Footer";
+import { PRIVACY, TERMS, type LegalDoc } from "../lib/legal-content";
 
-function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
-  const privacy = kind === "privacy";
-  const title = privacy ? "Privacy Policy" : "Terms of Service";
+const textStyle = { color: "var(--text-secondary)", lineHeight: 1.8, fontSize: "17px", marginBottom: "16px" } as const;
+
+// Turn bare URLs and the contact email into links.
+function linkify(text: string): ReactNode[] {
+  return text.split(/(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+\w)/g).map((part, i) => {
+    if (/^https?:\/\//.test(part)) {
+      const url = part.replace(/[.,]$/, "");
+      const tail = part.slice(url.length);
+      return <span key={i}><a href={url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--accent-azure)", wordBreak: "break-word" }}>{url}</a>{tail}</span>;
+    }
+    if (/@/.test(part) && !/\s/.test(part)) {
+      return <a key={i} href={`mailto:${part}`} style={{ color: "var(--accent-azure)" }}>{part}</a>;
+    }
+    return part;
+  });
+}
+
+function LegalPage({ doc }: { doc: LegalDoc }) {
   useEffect(() => {
-    document.title = `${title} | Attraction by Video`;
-  }, [title]);
+    document.title = `${doc.title} | Attraction by Video`;
+  }, [doc.title]);
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "var(--bg-primary)" }}>
       <Nav />
       <main className="container" style={{ flex: 1, width: "100%", padding: "150px 24px 96px", maxWidth: "860px" }}>
-        <h1 style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: "clamp(40px, 6vw, 64px)", color: "var(--text-primary)", marginBottom: "28px" }}>{title}</h1>
-        <p style={{ padding: "16px 20px", background: "var(--bg-warm)", borderRadius: "12px", fontWeight: 700, marginBottom: "32px" }}>Policy text pending review</p>
-        {privacy && (
-          <section data-section="how-we-measure" style={{ maxWidth: "700px" }}>
-            <h2 style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontSize: "28px", fontWeight: 800, marginBottom: "16px" }}>How we measure this site.</h2>
-            <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, fontSize: "17px" }}>
-              We use cookies and similar tools, including Meta Pixel and Microsoft Clarity, to understand how visitors use our pages and to measure our advertising. This includes pages viewed, time on page, clicks, and how much of our videos you watch. We do not record what you type into forms, except the contact details you choose to submit. Contact details you submit are shared with Meta in scrambled (hashed) form to measure our ads. You can block cookies in your browser settings at any time. Questions: jared@attractionbyvideo.com.
-            </p>
-          </section>
-        )}
+        <h1 style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: "clamp(40px, 6vw, 64px)", color: "var(--text-primary)", marginBottom: "12px" }}>{doc.title}</h1>
+        <p style={{ ...textStyle, fontWeight: 700, marginBottom: "32px" }}>Last updated: {doc.updated}</p>
+        <div style={{ maxWidth: "700px" }}>
+          {doc.intro.map((p, i) => <p key={i} style={textStyle}>{linkify(p)}</p>)}
+          {doc.sections.map((s) => (
+            <section key={s.heading} style={{ marginTop: "40px" }}>
+              <h2 style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontSize: "28px", fontWeight: 800, color: "var(--text-primary)", marginBottom: "16px" }}>{s.heading}</h2>
+              {s.paragraphs?.map((p, i) => <p key={i} style={textStyle}>{linkify(p)}</p>)}
+              {s.bullets && (
+                <ul style={{ ...textStyle, paddingLeft: "22px", listStyle: "disc" }}>
+                  {s.bullets.map((b, i) => <li key={i} style={{ marginBottom: "10px" }}>{linkify(b)}</li>)}
+                </ul>
+              )}
+              {s.after?.map((p, i) => <p key={i} style={textStyle}>{linkify(p)}</p>)}
+            </section>
+          ))}
+        </div>
       </main>
       <Footer />
     </div>
   );
 }
 
-export function Privacy() { return <LegalPage kind="privacy" />; }
-export function Terms() { return <LegalPage kind="terms" />; }
+export function Privacy() { return <LegalPage doc={PRIVACY} />; }
+export function Terms() { return <LegalPage doc={TERMS} />; }
