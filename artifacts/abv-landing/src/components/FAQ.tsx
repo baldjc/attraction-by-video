@@ -23,8 +23,8 @@ const FAQS = [
     a: 'No. The Attraction system works in any English-speaking market. Members are currently seeing results across Canada, the US, Australia, and the UK.',
   },
   {
-    q: 'What exactly does $495 USD/mo include?',
-    a: 'Full access to the Foundations course, weekly live group coaching calls with Jared, your personal Attraction Dashboard, and the private member community — plus your rate is locked in forever as long as you stay a member.',
+    q: 'What exactly does the $495 USD/mo Foundations membership include?',
+    a: 'Full access to the Foundations course, the weekly group call with Jared, your personal Attraction Dashboard, and the private member community — plus your rate is locked in forever as long as you stay a member.',
   },
 ];
 

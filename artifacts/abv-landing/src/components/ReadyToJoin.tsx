@@ -49,7 +49,7 @@ export function ReadyToJoin() {
             lineHeight: 1.7,
             marginBottom: '16px',
           }}>
-            $495 USD/mo — cancel anytime. Includes the full Foundations course, weekly coaching calls, and your Attraction dashboard.
+            The Foundations membership: $495 USD/mo, cancel anytime. Includes the full Foundations course, the weekly group call and your Attraction dashboard.
           </p>
 
           <p style={{

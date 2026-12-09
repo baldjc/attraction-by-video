@@ -1,6 +1,6 @@
 import React from 'react';
 import { useInView } from '../hooks/useInView';
-import { JOIN_URL_USD, JOIN_URL_CAD } from '../lib/constants';
+import { JOIN_URL_USD } from '../lib/constants';
 
 const INCLUDES = [
   'Full Foundations Course — the complete YouTube system',
@@ -85,12 +85,12 @@ export function DirectJoin() {
             </ul>
           </div>
 
-          {/* Pricing cards — USD and CAD clearly separated */}
+          {/* Pricing card: USD only (Jared, 2026-12-09) */}
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
             gap: '24px',
-            maxWidth: '680px',
+            maxWidth: '400px',
             margin: '0 auto',
           }}>
 
@@ -107,7 +107,7 @@ export function DirectJoin() {
               overflow: 'hidden',
             }}>
               <div style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: '12px' }}>
-                🇺🇸 USD — United States & International
+                USD · the Foundations membership
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '6px' }}>
                 <span style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: '48px', letterSpacing: '-0.02em', color: '#fff' }}>$495</span>
@@ -148,60 +148,6 @@ export function DirectJoin() {
                 }}
               >
                 Join Now — $495 USD/mo
-              </a>
-            </div>
-
-            {/* CAD Card */}
-            <div style={{
-              background: '#fff',
-              borderRadius: '24px',
-              padding: '36px 32px',
-              border: '2px solid var(--border)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '0',
-            }}>
-              <div style={{ fontSize: '12px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '12px' }}>
-                🇨🇦 CAD — Canada
-              </div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '6px' }}>
-                <span style={{ fontFamily: "'Cabinet Grotesk', sans-serif", fontWeight: 900, fontSize: '48px', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>$595</span>
-                <span style={{ fontSize: '16px', color: 'var(--text-muted)', fontWeight: 500 }}>/mo</span>
-              </div>
-              <p style={{ fontSize: '14px', color: 'var(--text-muted)', marginBottom: '32px', marginTop: 0 }}>
-                Billed monthly in Canadian Dollars. Cancel anytime.
-              </p>
-
-              <a
-                href={JOIN_URL_CAD}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'block',
-                  textAlign: 'center',
-                  background: 'transparent',
-                  color: '#1A1A1A',
-                  border: '2px solid #1A1A1A',
-                  borderRadius: '100px',
-                  padding: '14px 24px',
-                  fontSize: '15px',
-                  fontWeight: 700,
-                  textDecoration: 'none',
-                  transition: 'all 0.25s ease',
-                  marginTop: 'auto',
-                }}
-                onMouseOver={(e) => {
-                  e.currentTarget.style.background = '#1A1A1A';
-                  e.currentTarget.style.color = '#fff';
-                  e.currentTarget.style.transform = 'translateY(-2px)';
-                }}
-                onMouseOut={(e) => {
-                  e.currentTarget.style.background = 'transparent';
-                  e.currentTarget.style.color = '#1A1A1A';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                }}
-              >
-                Join Now — $595 CAD/mo
               </a>
             </div>
 
