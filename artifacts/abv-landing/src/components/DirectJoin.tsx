@@ -4,7 +4,7 @@ import { JOIN_URL_USD } from '../lib/constants';
 
 const INCLUDES = [
   'Full Foundations Course — the complete YouTube system',
-  'Weekly live coaching calls with Jared',
+  'Weekly group call with Jared',
   'Your personal Attraction Dashboard',
   'Private community of agent-creators',
   'Rate locked in forever — never increases',
