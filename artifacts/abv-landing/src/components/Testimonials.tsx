@@ -29,7 +29,7 @@ const members = [
   {
     name: 'Phil Martin',
     handle: 'Phil Martin',
-    role: 'Growth + Foundations Member',
+    role: 'Foundations Member',
     avatar: '/images/avatars/phil-martin.png',
     time: 'Today at 10:23 AM',
     reaction: '💡',
