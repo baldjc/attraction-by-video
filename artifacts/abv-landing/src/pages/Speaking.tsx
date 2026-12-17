@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { UnmuteFromStartVideo } from '../components/UnmuteFromStartVideo';
 
 interface SpeakingFormData {
   name: string;
@@ -254,16 +255,13 @@ export function Speaking() {
             <h2 className="spk-h2" style={{ fontFamily: "'Cabinet Grotesk',sans-serif", fontWeight: 800, fontSize: '56px', letterSpacing: '-0.025em', lineHeight: 1.08, margin: 0, color: '#fff' }}>
               How we can Partner With <span style={{ color: '#3DC3FF' }}>YOU</span>
             </h2>
-            {/* Bunny Stream video — autoplay requested; browsers may require visitor interaction before allowing audio */}
-            <div style={{ marginTop: '40px', aspectRatio: '16/9', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.14)', overflow: 'hidden', background: '#1E1E1E' }}>
-              <iframe
-                src="https://player.mediadelivery.net/play/712748/18d9498e-2e56-4d32-a6e2-beaf0cb54533?autoplay=true&muted=false"
-                title="Jared Chamberlain teaching about YouTube client attraction"
-                loading="lazy"
-                allow="autoplay; fullscreen; picture-in-picture"
-                style={{ width: '100%', height: '100%', border: 0, display: 'block' }}
-              />
-            </div>
+            {/* Autoplays muted; the first click restarts it from 0:00 with sound. */}
+            <UnmuteFromStartVideo
+              src="https://iframe.mediadelivery.net/embed/712748/18d9498e-2e56-4d32-a6e2-beaf0cb54533"
+              title="Jared Chamberlain teaching about YouTube client attraction"
+              lazy
+              style={{ marginTop: '40px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.14)', background: '#1E1E1E' }}
+            />
             <p style={{ fontSize: '18px', color: '#9B9B9B', margin: '24px 0 0' }}>90 seconds: what your audience walks away with.</p>
           </div>
         </section>
