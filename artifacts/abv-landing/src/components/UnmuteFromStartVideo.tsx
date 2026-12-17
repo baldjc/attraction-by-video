@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 /**
  * UnmuteFromStartVideo: the one way to put a video on an Attraction page.
@@ -28,8 +28,8 @@ export interface UnmuteFromStartVideoProps {
   loop?: boolean;
   /** Poster image for native video. */
   poster?: string;
-  /** Forwarded to the iframe (for embeds), e.g. for analytics bridges. */
-  iframeRef?: React.Ref<HTMLIFrameElement>;
+  /** Called with the iframe (for embeds) when it mounts, e.g. for analytics bridges. */
+  iframeRef?: (node: HTMLIFrameElement | null) => void;
   /** Wrapper class and style (the wrapper is position: relative, 16:9 by default). */
   className?: string;
   style?: React.CSSProperties;
@@ -111,13 +111,37 @@ function restartWithSound(frame: HTMLIFrameElement, provider: Provider) {
   }
 }
 
+const noSubscribe = () => () => {};
+
+/** True once rendering in the browser (false during server rendering). */
+function useIsClient() {
+  return useSyncExternalStore(noSubscribe, () => true, () => false);
+}
+
+/** Mute and play the preview (allowed without a click, because it is silent). */
+function mutePreview(frame: HTMLIFrameElement, provider: Provider) {
+  if (provider === 'bunny') {
+    for (const method of ['mute', 'play']) post(frame, { context: 'player.js', version: '0.0.11', method });
+  } else if (provider === 'youtube') {
+    post(frame, { event: 'listening' });
+    for (const func of ['mute', 'playVideo']) post(frame, { event: 'command', func, args: [] });
+  } else if (provider === 'vimeo') {
+    post(frame, { method: 'setMuted', value: true });
+    post(frame, { method: 'play' });
+  }
+}
+
 function useTouchLabel() {
-  const [touch, setTouch] = useState(false);
-  useEffect(() => {
-    setTouch(window.matchMedia?.('(hover: none)').matches ?? false);
-  }, []);
+  const touch = useSyncExternalStore(
+    noSubscribe,
+    () => window.matchMedia?.('(hover: none)').matches ?? false,
+    () => false,
+  );
   return touch ? 'Tap to listen' : 'Click to listen';
 }
+
+type HlsInstance = { loadSource: (src: string) => void; attachMedia: (v: HTMLVideoElement) => void; on: (e: string, cb: () => void) => void; destroy: () => void };
+type HlsGlobal = { new (): HlsInstance; isSupported: () => boolean; Events: { MANIFEST_PARSED: string } };
 
 export function UnmuteFromStartVideo({
   src, title, dataVideo, loop = true, poster, iframeRef, className, style, lazy = false, onUnmute,
@@ -125,20 +149,43 @@ export function UnmuteFromStartVideo({
   const provider = videoProvider(src);
   const frameRef = useRef<HTMLIFrameElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [frameSrc, setFrameSrc] = useState<string | null>(null);
-  const [listening, setListening] = useState(false);
+  // Both are keyed by src, so a new video starts muted under the overlay again.
+  const [listenedSrc, setListenedSrc] = useState<string | null>(null);
+  const [soundSrcFor, setSoundSrcFor] = useState<string | null>(null);
+  const listening = listenedSrc === src;
+  const setListening = (on: boolean) => setListenedSrc(on ? src : null);
   const label = useTouchLabel();
+  const isClient = useIsClient();
 
-  // Build the muted-autoplay URL on the client (it needs window.location for YouTube's origin).
+  // The muted-autoplay URL is built in the browser (YouTube needs window.location for its origin).
+  const frameSrc = provider === 'native' || !isClient ? null : mutedSrc(src, provider, soundSrcFor === src);
+
+  // Players can remember a visitor's last volume (Bunny does), and an unmuted autoplay is
+  // blocked, so force the muted preview once the player is ready.
   useEffect(() => {
-    if (provider !== 'native') setFrameSrc(mutedSrc(src, provider));
-    setListening(false);
-  }, [src, provider]);
+    if (provider === 'native' || listening) return;
+    const frame = frameRef.current;
+    if (!frame) return;
+    const forceMuted = () => mutePreview(frame, provider);
+    const onMessage = (event: MessageEvent) => {
+      if (event.source !== frame.contentWindow) return;
+      let data: unknown = event.data;
+      try { if (typeof data === 'string') data = JSON.parse(data); } catch { return; }
+      const msg = data as { event?: unknown; info?: unknown } | null;
+      if (msg?.event === 'ready' || msg?.event === 'onReady') forceMuted();
+    };
+    window.addEventListener('message', onMessage);
+    frame.addEventListener('load', forceMuted);
+    forceMuted();
+    return () => {
+      window.removeEventListener('message', onMessage);
+      frame.removeEventListener('load', forceMuted);
+    };
+  }, [provider, listening, frameSrc]);
 
   const setFrame = useCallback((node: HTMLIFrameElement | null) => {
     frameRef.current = node;
-    if (typeof iframeRef === 'function') iframeRef(node);
-    else if (iframeRef) (iframeRef as React.MutableRefObject<HTMLIFrameElement | null>).current = node;
+    iframeRef?.(node);
   }, [iframeRef]);
 
   // Native video: attach HLS when the browser needs it.
@@ -149,14 +196,15 @@ export function UnmuteFromStartVideo({
     let active = true;
     const isHls = /\.m3u8(?:[?#]|$)/i.test(src);
     if (isHls && !video.canPlayType('application/vnd.apple.mpegurl')) {
-      const w = window as Window & { Hls?: any };
+      const w = window as Window & { Hls?: HlsGlobal };
       const start = () => {
-        if (!active || !w.Hls?.isSupported()) return;
-        const h = new w.Hls();
+        const Hls = w.Hls;
+        if (!active || !Hls?.isSupported()) return;
+        const h = new Hls();
         hls = h;
         h.loadSource(src);
         h.attachMedia(video);
-        h.on(w.Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
+        h.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
       };
       if (w.Hls) start();
       else {
@@ -203,17 +251,18 @@ export function UnmuteFromStartVideo({
     let answered = false;
     const onMessage = (event: MessageEvent) => {
       if (event.source !== frame.contentWindow) return;
-      let data: any = event.data;
+      let data: unknown = event.data;
       try { if (typeof data === 'string') data = JSON.parse(data); } catch { return; }
-      if (data?.context !== 'player.js' || data?.listener !== listener) return;
+      const msg = data as { context?: unknown; listener?: unknown; value?: unknown } | null;
+      if (msg?.context !== 'player.js' || msg?.listener !== listener) return;
       answered = true;
-      if (data.value === true) setFrameSrc(mutedSrc(src, 'bunny', true));
+      if (msg.value === true) setSoundSrcFor(src);
     };
     window.addEventListener('message', onMessage);
     window.setTimeout(() => post(frame, { context: 'player.js', version: '0.0.11', method: 'getMuted', listener }), 700);
     window.setTimeout(() => {
       window.removeEventListener('message', onMessage);
-      if (!answered) setFrameSrc(mutedSrc(src, 'bunny', true));
+      if (!answered) setSoundSrcFor(src);
     }, 1800);
   };
 
