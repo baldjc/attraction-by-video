@@ -13,7 +13,6 @@ import { WebinarThankYou } from "./pages/WebinarThankYou";
 import { DiscoveryCall } from "./pages/DiscoveryCall";
 import { Speaking } from "./pages/Speaking";
 import { Advisors, AdvisorsConfirmed } from "./pages/Advisors";
-import { VideoPlayer } from "./components/VideoPlayer";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
 import { Problem } from "./components/Problem";

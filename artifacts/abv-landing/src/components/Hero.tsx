@@ -1,6 +1,7 @@
 import React from 'react';
 import { useInView } from '../hooks/useInView';
 import { ExpText } from './ExpText';
+import { UnmuteFromStartVideo } from './UnmuteFromStartVideo';
 
 export function Hero() {
   const { ref, isVisible } = useInView();
@@ -109,37 +110,12 @@ export function Hero() {
               aspectRatio: '16/9',
               boxShadow: '0 32px 80px rgba(0,0,0,0.18)',
             }}>
-              <iframe
-                data-video="homepage-vsl"
-                src="https://player.mediadelivery.net/play/712748/38b436f7-425e-4124-959d-901b79d8f952?autoplay=true&muted=false"
+              {/* Autoplays muted; the first click restarts it from 0:00 with sound. */}
+              <UnmuteFromStartVideo
+                dataVideo="homepage-vsl"
+                src="https://iframe.mediadelivery.net/embed/712748/38b436f7-425e-4124-959d-901b79d8f952"
                 title="Attraction by Video VSL"
-                allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
-                loading="eager"
-                style={{ width: '100%', height: '100%', border: 'none' }}
               />
-              {/* Browsers can block audible autoplay; this visual prompt points visitors to Bunny's player control. */}
-              <div style={{
-                position: 'absolute',
-                top: '20px',
-                right: '20px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '9px 12px',
-                borderRadius: '9999px',
-                background: 'rgba(0,0,0,0.72)',
-                color: '#fff',
-                fontSize: '12px',
-                fontWeight: 600,
-                pointerEvents: 'none',
-                zIndex: 1,
-              }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M4 10v4h4l5 4V6l-5 4H4Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
-                  <path d="M17 9.5c1.4 1.4 1.4 3.6 0 5M19.5 7c2.8 2.8 2.8 7.2 0 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-                </svg>
-                Sound on — tap the speaker if needed
-              </div>
             </div>
 
             <div style={{

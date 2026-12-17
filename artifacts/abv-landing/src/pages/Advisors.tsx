@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import "./Advisors.css";
+import { UnmuteFromStartVideo } from "../components/UnmuteFromStartVideo";
 
 const STRIPE_PAYMENT_LINK = "https://buy.stripe.com/8x228r6y76c7cWJ6n10Ny0x";
 const GHL_WEBHOOK_URL = import.meta.env.NEXT_PUBLIC_GHL_ADVISOR_WEBHOOK ?? "";
@@ -113,8 +114,6 @@ export function Advisors() {
   const [values, setValues] = useState(emptyForm);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [videoAttempt, setVideoAttempt] = useState(0);
-  const [showSoundPrompt, setShowSoundPrompt] = useState(true);
   const [formVisible, setFormVisible] = useState(false);
   const registerRef = useRef<HTMLElement>(null);
   const inputRefs = useRef<Partial<Record<FieldName, HTMLInputElement | null>>>({});
@@ -242,29 +241,12 @@ export function Advisors() {
           </h1>
           <p className="adv-subhead">{META_DESCRIPTION}</p>
           <div className="adv-video">
-            <iframe
-              key={videoAttempt}
-              src={`https://iframe.mediadelivery.net/embed/712748/ad0a0e97-bd9e-4ff5-a107-a3d1d8e1de50?autoplay=true&muted=${videoAttempt === 0 ? "true" : "false"}&preload=true`}
+            {/* Autoplays muted; the first click restarts it from 0:00 with sound. */}
+            <UnmuteFromStartVideo
+              src="https://iframe.mediadelivery.net/embed/712748/ad0a0e97-bd9e-4ff5-a107-a3d1d8e1de50"
               title="The Advisor Attraction Intensive: what the day is and who it is for"
-              allow="autoplay;accelerometer;gyroscope;encrypted-media;picture-in-picture;"
-              allowFullScreen
+              style={{ position: 'absolute', inset: 0, aspectRatio: 'auto' }}
             />
-            {showSoundPrompt && (
-              <button
-                className="adv-sound-prompt"
-                type="button"
-                aria-label="Turn on video sound"
-                onClick={() => {
-                  setVideoAttempt((attempt) => attempt + 1);
-                  setShowSoundPrompt(false);
-                }}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M11 5 6.8 8.5H3v7h3.8L11 19V5Zm4.2 3.1a5.5 5.5 0 0 1 0 7.8M17.8 5.5a9 9 0 0 1 0 13" />
-                </svg>
-                <span>Turn on sound</span>
-              </button>
-            )}
           </div>
           <p className="adv-caption">Watch this first. It is about three minutes and it covers what the day is and who it is for.</p>
           <button className="adv-primary" type="button" onClick={scrollToRegister}>
