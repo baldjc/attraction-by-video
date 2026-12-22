@@ -1,31 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { useInView } from '../hooks/useInView';
 import { ExpText } from './ExpText';
+import { UnmuteFromStartVideo } from './UnmuteFromStartVideo';
 
 export function Hero() {
   const { ref, isVisible } = useInView();
-  const videoRef = useRef<HTMLIFrameElement>(null);
-  const [soundOn, setSoundOn] = useState(false);
-
-  // Bunny's player speaks the player.js postMessage protocol, so the prompt can unmute it directly.
-  const turnSoundOn = () => {
-    const player = videoRef.current?.contentWindow;
-    if (player) {
-      for (const method of ['unmute', 'play']) {
-        player.postMessage(JSON.stringify({ context: 'player.js', version: '0.0.11', method }), '*');
-      }
-    }
-    setSoundOn(true);
-  };
-
-  // A tap inside the player moves focus into the iframe; hide the prompt once the visitor has used the player.
-  useEffect(() => {
-    const onBlur = () => {
-      if (document.activeElement === videoRef.current) setSoundOn(true);
-    };
-    window.addEventListener('blur', onBlur);
-    return () => window.removeEventListener('blur', onBlur);
-  }, []);
 
   return (
     <section id="hero" data-section="hero" style={{
@@ -131,39 +110,12 @@ export function Hero() {
               aspectRatio: '16/9',
               boxShadow: '0 32px 80px rgba(0,0,0,0.18)',
             }}>
-              <iframe
-                ref={videoRef}
-                data-video="homepage-vsl"
-                src="https://iframe.mediadelivery.net/embed/712748/38b436f7-425e-4124-959d-901b79d8f952?autoplay=true&muted=true&preload=true&disableIosPlayer=true"
+              {/* Autoplays muted; the first click restarts it from 0:00 with sound. */}
+              <UnmuteFromStartVideo
+                dataVideo="homepage-vsl"
+                src="https://iframe.mediadelivery.net/embed/712748/38b436f7-425e-4124-959d-901b79d8f952"
                 title="Attraction by Video VSL"
-                allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
-                loading="eager"
-                style={{ width: '100%', height: '100%', border: 'none' }}
               />
-              {/* Browsers only allow autoplay when muted, so the video starts silent and this button turns the sound on. */}
-              {!soundOn && <button type="button" className="vsl-sound-btn" onClick={turnSoundOn} style={{
-                position: 'absolute',
-                top: '20px',
-                right: '20px',
-                border: 'none',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                padding: '9px 12px',
-                borderRadius: '9999px',
-                background: 'rgba(0,0,0,0.72)',
-                color: '#fff',
-                fontSize: '12px',
-                fontWeight: 600,
-                zIndex: 1,
-              }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M4 10v4h4l5 4V6l-5 4H4Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/>
-                  <path d="M17 9.5c1.4 1.4 1.4 3.6 0 5M19.5 7c2.8 2.8 2.8 7.2 0 10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
-                </svg>
-                Tap for sound
-              </button>}
             </div>
 
             <div style={{
